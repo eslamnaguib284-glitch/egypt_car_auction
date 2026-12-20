@@ -1,0 +1,3236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopart Eg — SAFE CAR AUCTION</title>
+  <meta name="theme-color" content="#062846" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kopart Eg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./kopart_eg_real.ico" />
+  <link rel="apple-touch-icon" href="./logo.jpg" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #062846;
+      --primary-dark: #041b30;
+      --cyan: #0898d0;
+      --accent: #c88a0b;
+      --accent-dark: #a16e07;
+      --success: #059669;
+      --danger: #dc2626;
+      --info: #0284c7;
+      --violet: #6d28d9;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 20px 48px;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .ws-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .ws-badge.offline {
+      background: #fef2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .ws-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .ws-badge.offline .ws-dot { background: #ef4444; }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, select, input, textarea { font-family: inherit; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--surface-soft); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent-dark); font-weight: 700; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .btn-info { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .btn-violet { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .account-bar, .subbar, .filters-card, .archive-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .account-bar, .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .account-group, .quick-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .pill-gold {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .archive-summary {
+      display: none;
+      background: linear-gradient(135deg, #062846 0%, #0b3b66 100%);
+      color: #ffffff;
+      border-color: #062846;
+    }
+
+    .archive-summary.show { display: block; }
+
+    .archive-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .archive-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .archive-stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .archive-stat-label { font-size: 0.78rem; opacity: 0.88; }
+    .archive-stat-val { font-size: 1.18rem; font-weight: 900; margin-top: 2px; color: #fbbf24; }
+    .archive-stat-sub { font-size: 0.75rem; opacity: 0.85; margin-top: 2px; }
+
+    .archive-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .archive-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .archive-chip {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .archive-chip.active {
+      background: #fbbf24;
+      color: #062846;
+      border-color: #fbbf24;
+    }
+
+    .archive-right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .archive-table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    .archive-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 960px;
+    }
+
+    .archive-table th {
+      background: #062846;
+      color: #fff;
+      font-weight: 700;
+      padding: 12px 12px;
+      white-space: nowrap;
+    }
+
+    .archive-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .archive-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .archive-car-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .archive-thumb {
+      width: 68px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .outcome-pill-sold {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .outcome-pill-unsold {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .type-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .type-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .type-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+      gap: 18px;
+    }
+
+    .car-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .car-media {
+      position: relative;
+      height: 210px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .car-media img.car-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .car-media img.logo-placeholder {
+      max-height: 120px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .badge-top-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(6, 40, 70, 0.9);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-top-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .type-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fff;
+      display: inline-block;
+    }
+
+    .type-USED { background: #062846; }
+    .type-DEALER { background: #c88a0b; }
+    .type-SPECIAL { background: #6d28d9; }
+
+    .video-tag {
+      background: #0898d0;
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .lot-bar {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .timer-bar {
+      background: #062846;
+      color: #f8fafc;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-countdown {
+      font-weight: 900;
+      color: #fbbf24;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-countdown.urgent {
+      color: #f87171;
+    }
+
+    .car-body { padding: 14px 16px; }
+
+    .car-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .car-title { margin: 0; font-size: 1.08rem; font-weight: 800; }
+
+    .run-pill {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .run-ok { background: #dcfce7; color: #166534; }
+    .run-warn { background: #fef3c7; color: #92400e; }
+    .run-bad { background: #fee2e2; color: #991b1b; }
+
+    .actions-row, .specs-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .specs-line { font-size: 0.82rem; color: var(--muted); }
+
+    .center-location-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+
+    .center-badge {
+      font-weight: 700;
+      color: #062846;
+    }
+
+    .map-link-btn {
+      color: #0369a1;
+      font-weight: 700;
+      text-decoration: none;
+      background: #e0f2fe;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+    }
+
+    .map-link-btn:hover { background: #bae6fd; }
+
+    .vin-line {
+      font-size: 0.8rem;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .current-price { font-size: 1.25rem; font-weight: 900; color: var(--primary); }
+    .meta-small { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .bid-controls { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+    .autobid-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-top: 10px;
+    }
+
+    .autobid-title {
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: #5b21b6;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 10px;
+    }
+
+    .history-title {
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .history-item {
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 0;
+      border-bottom: 1px dashed #f1f5f9;
+      gap: 6px;
+    }
+
+    .history-item:last-child { border-bottom: none; }
+
+    .auto-tag {
+      background: #ede9fe;
+      color: #5b21b6;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .location-helper-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .full-span { grid-column: 1 / -1; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: right; }
+    html[dir="ltr"] th, html[dir="ltr"] td { text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      z-index: 1200;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-box">
+        <img src="./logo.jpg" alt="Kopart Eg — SAFE CAR AUCTION" class="brand-logo-img" />
+        <div id="wsBadge" class="ws-badge offline">
+          <span class="ws-dot"></span>
+          <span id="wsText">جاري الاتصال بالبث المباشر...</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-accent" id="btnInstallPwa" style="display:none;" onclick="installPwaApp()">📲 تثبيت التطبيق</button>
+        <button class="btn btn-accent" id="btnAddCar" onclick="openAddCarModal()">+ أضف سيارة للمزاد</button>
+        <button class="btn btn-primary" id="btnSellerDash" onclick="openSellerDashboard()">لوحة تحكم البائع</button>
+        <button class="btn" id="langBtn" onclick="toggleLanguage()">English</button>
+      </div>
+    </header>
+
+    <section class="account-bar">
+      <div class="account-group">
+        <label for="activeUserSelect" id="lblActiveAccount" style="font-weight:700;">الحساب النشط:</label>
+        <select id="activeUserSelect" style="width:auto;min-width:170px;" onchange="onUserChanged()"></select>
+        <span id="userRolePill" class="pill">بائع ومشتري</span>
+        <span id="userDepositPill" class="pill pill-gold">تأمين: 0 ج.م</span>
+      </div>
+
+      <div class="account-group">
+        <button class="btn btn-success btn-sm" id="btnDeposit" onclick="openDepositModal()">+ شحن التأمين</button>
+        <button class="btn btn-info btn-sm" id="btnTransactions" onclick="openTransactionsModal()">كشف الحساب</button>
+        <button class="btn btn-sm" id="btnNewUser" onclick="openNewUserModal()">+ حساب جديد</button>
+      </div>
+    </section>
+
+    <section class="subbar">
+      <div class="quick-tabs">
+        <button class="btn btn-sm btn-primary" id="tabAll" onclick="setQuickView('ALL')">كل المزادات</button>
+        <button class="btn btn-sm" id="tabEnded" onclick="setQuickView('ENDED')">🏁 <span id="txtEndedTabLabel">نتائج المزادات المنتهية</span> (<span id="endedCount">0</span>)</button>
+        <button class="btn btn-sm" id="tabEv" onclick="setQuickView('EV')">⚡ سيارات الكهرباء</button>
+        <button class="btn btn-sm" id="tabWatch" onclick="setQuickView('WATCH')">♡ <span id="txtWatchLabel">المفضلة / المحفوظة</span> (<span id="watchCount">0</span>)</button>
+        <button class="btn btn-sm" id="tabCart" onclick="setQuickView('CART')">🛒 <span id="txtCartLabel">قائمة الشراء</span> (<span id="cartCount">0</span>)</button>
+        <button class="btn btn-sm" id="tabCompare" onclick="openCompareModal()">⚖️ <span id="txtCompareLabel">مقارنة سيارتين</span></button>
+      </div>
+
+      <div class="account-group">
+        <select id="exportScopeSelect" style="width:auto;min-width:190px;">
+          <option value="ENDED" id="optExportEnded">تصدير: المزادات المنتهية فقط</option>
+          <option value="ALL" id="optExportAll">تصدير: كل المزادات الظاهرة</option>
+        </select>
+        <button class="btn btn-sm btn-success" id="btnExportCsv" onclick="exportAuctionsCSV()">تصدير CSV</button>
+      </div>
+    </section>
+
+    <section id="archiveSummary" class="archive-summary">
+      <div class="archive-header-row">
+        <div>
+          <h3 id="archiveTitle" style="margin:0;">🏁 نتائج المزادات المنتهية ودليل الأسعار</h3>
+          <div id="archiveSubtitle" style="font-size:0.84rem;opacity:0.9;">مرجع شفاف لأسعار البيع الفعلية في السوق مع حماية خصوصية المشترين وتوضيح حالة السعر الاحتياطي.</div>
+        </div>
+        <button class="btn btn-sm" style="background:#fff;color:#062846;" id="btnBackToLive" onclick="setQuickView('ALL')">← العودة للمزادات الجارية</button>
+      </div>
+
+      <div class="archive-stats-grid">
+        <div class="archive-stat-card">
+          <div class="archive-stat-label" id="statEndedTotalLabel">إجمالي المزادات المنتهية</div>
+          <div class="archive-stat-val" id="statEndedTotalVal">0</div>
+          <div class="archive-stat-sub" id="statEndedTotalSub">0 مباعة • 0 غير مباعة</div>
+        </div>
+        <div class="archive-stat-card">
+          <div class="archive-stat-label" id="statSuccessRateLabel">نسبة نجاح البيع</div>
+          <div class="archive-stat-val" id="statSuccessRateVal">0%</div>
+          <div class="archive-stat-sub" id="statSuccessRateSub">من إجمالي السيارات المنتهية</div>
+        </div>
+        <div class="archive-stat-card">
+          <div class="archive-stat-label" id="statAvgSaleLabel">متوسط سعر البيع</div>
+          <div class="archive-stat-val" id="statAvgSaleVal">0 ج.م</div>
+          <div class="archive-stat-sub" id="statAvgSaleSub">حسب الفلتر الحالي</div>
+        </div>
+        <div class="archive-stat-card">
+          <div class="archive-stat-label" id="statTopSaleLabel">أعلى صفقة بيع</div>
+          <div class="archive-stat-val" id="statTopSaleVal">0 ج.م</div>
+          <div class="archive-stat-sub" id="statTopSaleSub">إجمالي المبيعات: 0 ج.م</div>
+        </div>
+      </div>
+
+      <div class="archive-controls-bar">
+        <div class="archive-chips">
+          <button type="button" class="archive-chip active" id="archChipAll" onclick="setArchiveOutcomeFilter('ALL')">الكل (<span id="archCountAll">0</span>)</button>
+          <button type="button" class="archive-chip" id="archChipSold" onclick="setArchiveOutcomeFilter('SOLD')">✅ تم البيع (<span id="archCountSold">0</span>)</button>
+          <button type="button" class="archive-chip" id="archChipUnsold" onclick="setArchiveOutcomeFilter('UNSOLD')">⚠️ لم يصل للاحتياطي (<span id="archCountUnsold">0</span>)</button>
+        </div>
+
+        <div class="archive-right-controls">
+          <select id="archiveSortSelect" style="width:auto;min-width:170px;padding:6px 10px;font-size:0.82rem;" onchange="renderAuctions()">
+            <option value="NEWEST" id="sortNewest">الترتيب: الأحدث انتهاءً</option>
+            <option value="PRICE_DESC" id="sortPriceDesc">السعر: من الأعلى للأقل</option>
+            <option value="PRICE_ASC" id="sortPriceAsc">السعر: من الأقل للأعلى</option>
+            <option value="BIDS_DESC" id="sortBidsDesc">الأكثر مزايدات</option>
+          </select>
+
+          <button type="button" class="btn btn-sm" id="btnToggleArchiveLayout" style="background:#fff;color:#062846;" onclick="toggleArchiveLayout()">🗂️ عرض الكروت</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters-card">
+      <div class="filters-grid">
+        <input type="text" id="filterQ" placeholder="بحث برقم Lot أو ماركة أو موديل أو شاسيه..." oninput="applyFiltersAndRender()" />
+
+        <select id="filterAuctionType" onchange="onFilterDropdownChange()">
+          <option value="" id="optTypeAll">كل أنواع المزادات</option>
+          <option value="USED" id="optTypeUsed">مزاد السيارات المستعملة (USED)</option>
+          <option value="DEALER" id="optTypeDealer">مزادات التجار والمعارض (DEALER)</option>
+          <option value="SPECIAL" id="optTypeSpecial">مزادات خاصة — شركات وأساطيل (SPECIAL)</option>
+        </select>
+
+        <select id="filterBrand" onchange="applyFiltersAndRender()">
+          <option value="" id="optFilterBrandAll">كل الماركات</option>
+        </select>
+
+        <select id="filterCity" onchange="applyFiltersAndRender()">
+          <option value="" id="optFilterCityAll">كل المحافظات</option>
+        </select>
+
+        <select id="filterFuel" onchange="applyFiltersAndRender()">
+          <option value="" id="optFuelAll">كل أنواع الوقود</option>
+          <option value="بنزين" id="optFuelPetrol">بنزين</option>
+          <option value="كهرباء" id="optFuelEv">كهرباء</option>
+          <option value="هايبرد" id="optFuelHybrid">هايبرد</option>
+          <option value="غاز طبيعي" id="optFuelCng">غاز طبيعي</option>
+        </select>
+
+        <select id="filterStatus" onchange="applyFiltersAndRender()">
+          <option value="" id="optStatusAll">كل حالات المزاد</option>
+          <option value="LIVE" id="optStatusLive">جاري الآن (LIVE)</option>
+          <option value="ENDED" id="optStatusEnded">منتهي (ENDED)</option>
+        </select>
+
+        <button class="btn" id="btnResetFilters" onclick="resetFilters()">إعادة ضبط</button>
+      </div>
+
+      <div class="type-filter-row">
+        <span id="lblQuickType" style="font-size:0.84rem;font-weight:700;color:var(--muted);">تصنيف سريع:</span>
+        <button type="button" class="type-chip active" data-type="" id="chipAll" onclick="selectQuickAuctionType('')">الكل</button>
+        <button type="button" class="type-chip" data-type="USED" id="chipUsed" onclick="selectQuickAuctionType('USED')">مستعمل (USED)</button>
+        <button type="button" class="type-chip" data-type="DEALER" id="chipDealer" onclick="selectQuickAuctionType('DEALER')">تجار ومعارض (DEALER)</button>
+        <button type="button" class="type-chip" data-type="SPECIAL" id="chipSpecial" onclick="selectQuickAuctionType('SPECIAL')">مزادات خاصة (SPECIAL)</button>
+      </div>
+    </section>
+
+    <div id="archiveTableContainer" class="archive-table-card" style="display:none;"></div>
+    <main id="auctionsGrid" class="cars-grid"></main>
+  </div>
+
+  <!-- Add Car Modal -->
+  <div id="addCarModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalAddTitle" style="margin:0;">+ إضافة سيارة جديدة للمزاد</h3>
+        <button class="btn btn-sm" onclick="closeModal('addCarModal')">✕</button>
+      </div>
+      <form id="addCarForm" onsubmit="submitNewCar(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label id="lblFormAuctionType">نوع المزاد *</label>
+            <select id="carAuctionType" name="auction_type" required>
+              <option value="USED" id="optModalTypeUsed">مزاد السيارات المستعملة (USED)</option>
+              <option value="DEALER" id="optModalTypeDealer">مزادات التجار والمعارض (DEALER)</option>
+              <option value="SPECIAL" id="optModalTypeSpecial">مزادات خاصة — شركات وأساطيل (SPECIAL)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormBrand">الماركة *</label>
+            <select name="brand" id="selBrand" required onchange="onBrandSelectChange()"></select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormModel">الموديل *</label>
+            <select name="model" id="selModel" required onchange="onModelSelectChange()"></select>
+            <input type="text" id="inpCustomModel" style="display:none;margin-top:6px;" placeholder="اكتب اسم الموديل..." />
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormYear">سنة الصنع *</label>
+            <select name="year" id="selYear" required></select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormColor">لون السيارة</label>
+            <select name="color" id="selColor">
+              <option value="" id="optColorNone">اختر اللون</option>
+              <option value="أبيض">أبيض</option>
+              <option value="أسود">أسود</option>
+              <option value="فضي">فضي</option>
+              <option value="رمادي">رمادي</option>
+              <option value="أحمر">أحمر</option>
+              <option value="أزرق">أزرق</option>
+              <option value="كحلي">كحلي</option>
+              <option value="بني">بني</option>
+              <option value="ذهبي">ذهبي</option>
+              <option value="بيج">بيج</option>
+              <option value="أخضر">أخضر</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormConditionBadge">حالة السيارة / الشارة *</label>
+            <select name="condition_badge" id="selConditionBadge" required>
+              <option value="فحص معتمد" id="optCondInspected">فحص معتمد</option>
+              <option value="جديدة (زيرو)" id="optCondZero">جديدة (زيرو)</option>
+              <option value="مستعملة بحالة جيدة" id="optCondGood">مستعملة بحالة جيدة</option>
+              <option value="حوادث / تصادم" id="optCondAccident">حوادث / تصادم</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormRunStatus">حالة التشغيل *</label>
+            <select name="run_status" id="selRunStatus">
+              <option value="Run and Drive" id="optRunDrive">تعمل وتسير (Run and Drive)</option>
+              <option value="Engine Start" id="optRunEngine">يدور المحرك (Engine Start)</option>
+              <option value="Stationary" id="optRunStationary">تحتاج صيانة (Stationary)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormCity">المحافظة *</label>
+            <select name="city" id="selCity" required></select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormFuel">نوع الوقود *</label>
+            <select name="fuel_type" id="selFormFuel">
+              <option value="بنزين" id="optModalFuelPetrol">بنزين</option>
+              <option value="كهرباء" id="optModalFuelEv">كهرباء</option>
+              <option value="هايبرد" id="optModalFuelHybrid">هايبرد</option>
+              <option value="غاز طبيعي" id="optModalFuelCng">غاز طبيعي</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormTrans">ناقل الحركة *</label>
+            <select name="transmission" id="selFormTrans">
+              <option value="Automatic" id="optTransAuto">أوتوماتيك (Automatic)</option>
+              <option value="Manual" id="optTransManual">مانيوال (Manual)</option>
+              <option value="CVT" id="optTransCvt">CVT</option>
+              <option value="DCT" id="optTransDct">DCT</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormMileage">الكيلومترات</label>
+            <input type="number" name="mileage_km" id="inpMileage" value="15000" min="0" />
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormVin">رقم الشاسيه (VIN)</label>
+            <input type="text" name="vin" id="inpVin" placeholder="اختياري" />
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormCenter">🛡️ مركز الفحص المعتمد</label>
+            <select name="inspection_center" id="selInspectionCenter">
+              <option value="" id="optCenterNone">بدون / لم يُحدد</option>
+              <option value="Bosch Car Service">Bosch Car Service</option>
+              <option value="مركز نصر للفحص الفني">مركز نصر للفحص الفني</option>
+              <option value="تويوتا مصر للفحص المعتمد">تويوتا مصر للفحص المعتمد</option>
+              <option value="EV Tech Egypt Center">EV Tech Egypt Center</option>
+              <option value="مركز المنصورة للفحص">مركز المنصورة للفحص</option>
+              <option value="مركز الزقازيق الفني">مركز الزقازيق الفني</option>
+              <option value="مركز فحص معتمد خاص">مركز فحص معتمد خاص</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormStartPrice">سعر البداية (ج.م) *</label>
+            <input type="number" name="starting_price" id="inpStartPrice" required value="500000" min="1000" step="500" />
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormReserve">السعر الاحتياطي Reserve (ج.م)</label>
+            <input type="number" name="reserve_price" id="inpReserve" placeholder="اختياري" min="0" step="500" />
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormIncrement">قيمة الزيادة الأدنى (ج.م)</label>
+            <select name="min_increment" id="selIncrement">
+              <option value="1000">1,000</option>
+              <option value="2500">2,500</option>
+              <option value="5000" selected>5,000</option>
+              <option value="10000">10,000</option>
+              <option value="20000">20,000</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormDeposit">التأمين المطلوب للمزايدة (ج.م)</label>
+            <select name="required_deposit" id="selDeposit">
+              <option value="5000">5,000</option>
+              <option value="10000">10,000</option>
+              <option value="15000" selected>15,000</option>
+              <option value="20000">20,000</option>
+              <option value="25000">25,000</option>
+              <option value="30000">30,000</option>
+              <option value="35000">35,000</option>
+              <option value="50000">50,000</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormBuyNow">سعر الشراء الفوري (ج.م)</label>
+            <input type="number" name="buy_now_price" id="inpBuyNow" placeholder="اختياري" min="0" step="500" />
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormLocation">📍 لوكيشن مكان العربية (خرائط)</label>
+            <input type="text" name="location_url" id="inpLocation" placeholder="رابط خرائط جوجل أو إحداثيات..." />
+            <div class="location-helper-row">
+              <button type="button" class="btn btn-info btn-sm" id="btnDetectLocation" onclick="fillCurrentLocation()">📍 موقعي الحالي</button>
+              <button type="button" class="btn btn-sm" id="btnOpenMapPicker" onclick="openLocationInMaps()">🗺️ فتح الخريطة</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormImages">صور السيارة (حتى 12 صورة)</label>
+            <input type="file" name="images" accept="image/*" multiple />
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormVideo">فيديو السيارة (MP4 / MOV / WEBM)</label>
+            <input type="file" name="video" accept="video/mp4,video/quicktime,video/webm,video/*" />
+          </div>
+
+          <div class="form-group">
+            <label id="lblFormPdf">تقرير الفحص (PDF)</label>
+            <input type="file" name="inspection_pdf" accept="application/pdf" />
+          </div>
+
+          <div class="form-group full-span">
+            <label id="lblFormNotes">ملاحظات الفحص والحالة</label>
+            <textarea name="inspection_notes" id="inpNotes" rows="3" placeholder="اذكر حالة البودي والموتور والفتيس وأي ملاحظات واضحة..."></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" id="btnCancelAdd" onclick="closeModal('addCarModal')">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="btnPublishAuction">نشر المزاد الآن</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div id="detailsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailsTitle" style="margin:0;">تفاصيل السيارة والمزاد</h3>
+        <button class="btn btn-sm" onclick="closeModal('detailsModal')">✕</button>
+      </div>
+      <div id="detailsBody"></div>
+    </div>
+  </div>
+
+  <!-- Seller Dashboard Modal -->
+  <div id="sellerModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalSellerTitle" style="margin:0;">لوحة تحكم البائع</h3>
+        <button class="btn btn-sm" onclick="closeModal('sellerModal')">✕</button>
+      </div>
+      <div id="sellerBody"></div>
+    </div>
+  </div>
+
+  <!-- Deposit Modal -->
+  <div id="depositModal" class="modal-backdrop">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="modalDepositTitle" style="margin:0;">شحن رصيد التأمين</h3>
+        <button class="btn btn-sm" onclick="closeModal('depositModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label id="lblDepositAmount">المبلغ المراد إضافته (ج.م)</label>
+        <input type="number" id="depositAmountInput" value="25000" min="500" step="500" />
+      </div>
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn" id="btnCancelDeposit" onclick="closeModal('depositModal')">إلغاء</button>
+        <button class="btn btn-success" id="btnConfirmDeposit" onclick="submitDeposit()">تأكيد الشحن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transactions Modal -->
+  <div id="transactionsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTxTitle" style="margin:0;">كشف معاملات المحفظة والتأمين</h3>
+        <button class="btn btn-sm" onclick="closeModal('transactionsModal')">✕</button>
+      </div>
+      <div id="transactionsBody"></div>
+    </div>
+  </div>
+
+  <!-- New User Modal -->
+  <div id="newUserModal" class="modal-backdrop">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 id="modalNewUserTitle" style="margin:0;">إنشاء حساب جديد</h3>
+        <button class="btn btn-sm" onclick="closeModal('newUserModal')">✕</button>
+      </div>
+      <form onsubmit="submitNewUser(event)">
+        <div class="form-grid">
+          <div class="form-group full-span">
+            <label id="lblNewUserName">الاسم الكامل *</label>
+            <input type="text" id="newUserName" required placeholder="مثال: أحمد محمود" />
+          </div>
+          <div class="form-group full-span">
+            <label id="lblNewUserPhone">رقم الهاتف *</label>
+            <input type="text" id="newUserPhone" required placeholder="مثال: 01012345678" />
+          </div>
+          <div class="form-group">
+            <label id="lblNewUserRole">الدور</label>
+            <select id="newUserRole">
+              <option value="BOTH" id="optRoleBoth">بائع ومشتري (BOTH)</option>
+              <option value="BUYER" id="optRoleBuyer">مشتري فقط (BUYER)</option>
+              <option value="SELLER" id="optRoleSeller">بائع فقط (SELLER)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="lblNewUserDeposit">رصيد تأمين ابتدائي (ج.م)</label>
+            <input type="number" id="newUserDeposit" value="15000" min="0" step="500" />
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" id="btnCancelUser" onclick="closeModal('newUserModal')">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="btnCreateUser">إنشاء الحساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalCompareTitle" style="margin:0;">⚖️ مقارنة سيارتين</h3>
+        <button class="btn btn-sm" onclick="closeModal('compareModal')">✕</button>
+      </div>
+      <div id="compareBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CONFIGURED_API_URL = window.KOPART_API_URL || "";
+    const IS_LOCAL_FILE = window.location.protocol === "file:";
+    const API_URL = CONFIGURED_API_URL
+      ? CONFIGURED_API_URL.replace(/\/+$/, "")
+      : (IS_LOCAL_FILE ? "http://127.0.0.1:8000" : window.location.origin);
+
+    function buildWsUrl(apiBase) {
+      if (window.KOPART_WS_URL) return window.KOPART_WS_URL;
+      if (IS_LOCAL_FILE) return "ws://127.0.0.1:8000/ws/auctions";
+      const target = new URL(apiBase, window.location.origin);
+      target.protocol = target.protocol === "https:" ? "wss:" : "ws:";
+      target.pathname = "/ws/auctions";
+      target.search = "";
+      target.hash = "";
+      return target.toString();
+    }
+
+    const WS_URL = buildWsUrl(API_URL);
+    let deferredPwaPrompt = null;
+
+    const CAR_CATALOG = {
+      "Hyundai": {
+        ar: "هيونداي (Hyundai)",
+        models: ["Elantra HD", "Elantra AD", "Elantra CN7", "Accent RB", "Accent HCI", "Tucson", "Tucson NX4", "Bayon", "Creta", "i10", "i20", "i30", "Verna", "Matrix", "Avante", "Santa Fe", "Ioniq 5 (EV)", "Ioniq 6 (EV)"],
+        minYear: 1995, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Kia": {
+        ar: "كيا (Kia)",
+        models: ["Cerato", "Grand Cerato", "Sportage", "Rio", "Picanto", "Carens", "Soul", "Sorento", "Ceed", "Xceed", "Pegas", "Seltos", "EV6 (EV)", "EV9 (EV)", "Niro (EV/Hybrid)"],
+        minYear: 1998, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Toyota": {
+        ar: "تويوتا (Toyota)",
+        models: ["Corolla", "Yaris", "Camry", "Fortuner", "Land Cruiser", "Prado", "RAV4", "C-HR", "Belta", "Rumion", "Avanza", "Hilux", "HiAce", "bZ4X (EV)"],
+        minYear: 1990, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Nissan": {
+        ar: "نيسان (Nissan)",
+        models: ["Sunny", "Sentra", "Qashqai", "Juke", "X-Trail", "Tiida", "Livina", "Patrol", "Pick Up", "Leaf (EV)", "Ariya (EV)"],
+        minYear: 1995, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Chevrolet": {
+        ar: "شيفروليه (Chevrolet)",
+        models: ["Optra", "New Optra", "Aveo", "Lanos", "Cruze", "Captiva", "Malibu", "Equinox", "N300", "T-Series (دبابة)", "Bolt (EV)"],
+        minYear: 1998, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Daewoo": {
+        ar: "دايو (Daewoo)",
+        models: ["Lanos", "Lanos 2", "Nubira", "Nubira 2", "Juliet", "Leganza", "Espero", "Matiz", "Cielo", "Racer"],
+        minYear: 1994, maxYear: 2012, defaultFuel: "بنزين"
+      },
+      "BYD": {
+        ar: "بي واي دي (BYD)",
+        models: ["F3", "L3", "S5", "Song Plus (EV/Hybrid)", "Seal (EV)", "Atto 3 (EV)", "Dolphin (EV)", "Han (EV)", "Tang (EV)", "Qin Plus (EV/Hybrid)", "Seagull (EV)"],
+        minYear: 2010, maxYear: 2027, defaultFuel: "كهرباء"
+      },
+      "MG": {
+        ar: "إم جي (MG)",
+        models: ["MG 5", "MG 6", "ZS", "ZS EV", "RX5", "RX5 Plus", "HS", "MG One", "MG 4 (EV)", "Cyberster (EV)", "MG 3"],
+        minYear: 2015, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Chery": {
+        ar: "شيري (Chery)",
+        models: ["Arrizo 5", "Tiggo 3", "Tiggo 4 Pro", "Tiggo 7", "Tiggo 7 Pro", "Tiggo 8", "Tiggo 8 Pro", "Envy", "eQ1 (EV)", "eQ7 (EV)"],
+        minYear: 2012, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Geely": {
+        ar: "جيلي (Geely)",
+        models: ["Emgrand 7", "Emgrand", "Coolray", "Okavango", "GX3 Pro", "Starray", "Pandino", "Geometry C (EV)"],
+        minYear: 2012, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Mercedes-Benz": {
+        ar: "مرسيدس بنز (Mercedes-Benz)",
+        models: ["C180", "C200", "C300", "E180", "E200", "E300", "S450", "S500", "CLA 180", "CLA 200", "GLA 200", "GLC 200", "GLC 300", "GLE 450", "EQA (EV)", "EQB (EV)", "EQE (EV)", "EQS (EV)"],
+        minYear: 1985, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "BMW": {
+        ar: "بي إم دبليو (BMW)",
+        models: ["118i", "218i", "316i", "318i", "320i", "330i", "420i", "520i", "530i", "730Li", "740Li", "X1", "X2", "X3", "X4", "X5", "X6", "X7", "iX1 (EV)", "iX3 (EV)", "i4 (EV)", "i5 (EV)", "i7 (EV)"],
+        minYear: 1988, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Volkswagen": {
+        ar: "فولكس فاجن (Volkswagen)",
+        models: ["Passat", "Jetta", "Golf", "Tiguan", "T-Roc", "Touareg", "Polo", "Caddy", "ID.3 (EV)", "ID.4 (EV)", "ID.6 (EV)", "ID.7 (EV)"],
+        minYear: 1990, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Skoda": {
+        ar: "سكودا (Skoda)",
+        models: ["Octavia A4", "Octavia A5", "Octavia A7", "Octavia A8", "Superb", "Kodiaq", "Karoq", "Kamiq", "Scala", "Fabia", "Rapid", "Enyaq (EV)"],
+        minYear: 1998, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "SEAT": {
+        ar: "سيات (SEAT)",
+        models: ["Ibiza", "Leon", "Arona", "Ateca", "Tarraco", "Toledo", "Cordoba"],
+        minYear: 1998, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Cupra": {
+        ar: "كوبرا (Cupra)",
+        models: ["Formentor", "Leon", "Terramar", "Born (EV)", "Tavascan (EV)"],
+        minYear: 2021, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Audi": {
+        ar: "أودي (Audi)",
+        models: ["A3", "A4", "A5", "A6", "A8", "Q2", "Q3", "Q5", "Q7", "Q8", "e-tron (EV)", "Q4 e-tron (EV)"],
+        minYear: 1998, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Opel": {
+        ar: "أوبل (Opel)",
+        models: ["Astra", "Insignia", "Corsa", "Crossland", "Grandland", "Mokka", "Vectra", "Meriva"],
+        minYear: 1995, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Peugeot": {
+        ar: "بيجو (Peugeot)",
+        models: ["301", "508", "3008", "5008", "2008", "408", "308", "307", "405", "406", "Partner", "e-2008 (EV)"],
+        minYear: 1990, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Renault": {
+        ar: "رينو (Renault)",
+        models: ["Logan", "Sandero", "Stepway", "Megane", "Duster", "Kadjar", "Austral", "Taliant", "Captur", "Fluence", "Clio", "Zoe (EV)"],
+        minYear: 1995, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Citroen": {
+        ar: "ستروين (Citroen)",
+        models: ["C-Elysee", "C3", "C3 Aircross", "C4", "C4X", "C5 Aircross", "DS7", "Ami (EV)"],
+        minYear: 2005, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Fiat": {
+        ar: "فيات (Fiat)",
+        models: ["Tipo", "500", "500X", "500e (EV)", "Punto", "Grande Punto", "Linea", "Shahin", "128", "Doblo"],
+        minYear: 1985, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Mitsubishi": {
+        ar: "ميتسوبيشي (Mitsubishi)",
+        models: ["Lancer EX (Shark)", "Lancer Puma", "Eclipse Cross", "Xpander", "Outlander", "Pajero", "Attrage", "Mirage", "L200"],
+        minYear: 1995, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Suzuki": {
+        ar: "سوزوكي (Suzuki)",
+        models: ["Swift", "Dzire", "Ciaz", "Baleno", "Fronx", "Grand Vitara", "Vitara", "Ertiga", "Jimny", "Alto", "S-Presso", "Van"],
+        minYear: 1998, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Honda": {
+        ar: "هوندا (Honda)",
+        models: ["Civic", "City", "Accord", "CR-V", "HR-V", "ZR-V", "e:NS1 (EV)", "e:NP1 (EV)"],
+        minYear: 1995, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Mazda": {
+        ar: "مازدا (Mazda)",
+        models: ["Mazda 3", "Mazda 2", "Mazda 6", "CX-3", "CX-30", "CX-5", "MX-30 (EV)"],
+        minYear: 2000, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Subaru": {
+        ar: "سوبارو (Subaru)",
+        models: ["XV", "Crosstrek", "Impreza", "Forester", "Legacy", "Solterra (EV)"],
+        minYear: 2005, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Ford": {
+        ar: "فورد (Ford)",
+        models: ["Focus", "Fiesta", "Kuga", "EcoSport", "Fusion", "Mondeo", "Territory", "Mustang Mach-E (EV)"],
+        minYear: 2000, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Jeep": {
+        ar: "جيب (Jeep)",
+        models: ["Renegade", "Compass", "Cherokee", "Grand Cherokee", "Wrangler", "Avenger (EV)"],
+        minYear: 1995, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Tesla": {
+        ar: "تسلا (Tesla)",
+        models: ["Model 3", "Model Y", "Model S", "Model X", "Cybertruck"],
+        minYear: 2016, maxYear: 2027, defaultFuel: "كهرباء"
+      },
+      "Changan": {
+        ar: "شانجان (Changan)",
+        models: ["Alsvin", "Eado", "CS35 Plus", "CS55 Plus", "UNI-T", "UNI-V", "UNI-K", "Deepal S07 (EV)", "Lumin (EV)"],
+        minYear: 2018, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Haval": {
+        ar: "هافال (Haval)",
+        models: ["Jolion", "Jolion Pro", "H6", "H6 Hybrid", "Dargo"],
+        minYear: 2020, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Jetour": {
+        ar: "جيتور (Jetour)",
+        models: ["X70", "X70 Plus", "X90 Plus", "X95", "Dashing", "T2"],
+        minYear: 2020, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "BAIC": {
+        ar: "بايك (BAIC)",
+        models: ["U5 Plus", "X35", "X55", "X7", "BJ40", "EU5 (EV)"],
+        minYear: 2018, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "JAC": {
+        ar: "جاك (JAC)",
+        models: ["J7", "JS2", "JS3", "JS4", "S2", "S3", "S4", "e-JS4 (EV)"],
+        minYear: 2016, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "DFSK": {
+        ar: "دونج فينج / DFSK",
+        models: ["Glory 330S", "Eagle 580", "Eagle Pro", "Seres 3 (EV)", "Seres 5 (EV)", "Box (EV)"],
+        minYear: 2017, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Zeekr": {
+        ar: "زيكر (Zeekr)",
+        models: ["Zeekr 001 (EV)", "Zeekr X (EV)", "Zeekr 007 (EV)", "Zeekr 009 (EV)"],
+        minYear: 2022, maxYear: 2027, defaultFuel: "كهرباء"
+      },
+      "GAC": {
+        ar: "جي إيه سي (GAC)",
+        models: ["Empow", "Emkoo", "GS3", "GS4", "Aion Y Plus (EV)", "Aion S (EV)"],
+        minYear: 2021, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Volvo": {
+        ar: "فولفو (Volvo)",
+        models: ["XC40", "XC60", "XC90", "S60", "S90", "EX30 (EV)", "C40 Recharge (EV)"],
+        minYear: 2005, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Land Rover": {
+        ar: "لاند روفر (Land Rover)",
+        models: ["Range Rover", "Range Rover Sport", "Range Rover Velar", "Evoque", "Discovery", "Defender"],
+        minYear: 2005, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Porsche": {
+        ar: "بورش (Porsche)",
+        models: ["Cayenne", "Macan", "Panamera", "911", "Taycan (EV)"],
+        minYear: 2005, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Lada": {
+        ar: "لادا (Lada)",
+        models: ["Granta", "Vesta", "Largus", "2107", "2105", "Niva"],
+        minYear: 1985, maxYear: 2024, defaultFuel: "بنزين"
+      },
+      "Proton": {
+        ar: "بروتون (Proton)",
+        models: ["Saga", "Persona", "Gen-2", "Exora", "Waja"],
+        minYear: 2005, maxYear: 2027, defaultFuel: "بنزين"
+      },
+      "Speranza": {
+        ar: "اسبيرانزا (Speranza)",
+        models: ["A516", "A113", "A620", "Tiggo", "M11", "Envy"],
+        minYear: 2006, maxYear: 2016, defaultFuel: "بنزين"
+      },
+      "Brilliance": {
+        ar: "بريليانس (Brilliance)",
+        models: ["FRV", "FSV", "Galena", "Splendor", "V5", "V6", "H530"],
+        minYear: 2007, maxYear: 2022, defaultFuel: "بنزين"
+      },
+      "Other": {
+        ar: "ماركة أخرى (Other)",
+        models: ["أخرى / غير مدرج"],
+        minYear: 1975, maxYear: 2027, defaultFuel: "بنزين"
+      }
+    };
+
+    const EGYPT_GOVERNORATES = [
+      { ar: "القاهرة", en: "Cairo" },
+      { ar: "الجيزة", en: "Giza" },
+      { ar: "الإسكندرية", en: "Alexandria" },
+      { ar: "الدقهلية", en: "Dakahlia" },
+      { ar: "الشرقية", en: "Sharqia" },
+      { ar: "المنوفية", en: "Monufia" },
+      { ar: "القليوبية", en: "Qalyubia" },
+      { ar: "البحيرة", en: "Beheira" },
+      { ar: "الغربية", en: "Gharbia" },
+      { ar: "كفر الشيخ", en: "Kafr El Sheikh" },
+      { ar: "دمياط", en: "Damietta" },
+      { ar: "بورسعيد", en: "Port Said" },
+      { ar: "الإسماعيلية", en: "Ismailia" },
+      { ar: "السويس", en: "Suez" },
+      { ar: "الفيوم", en: "Fayoum" },
+      { ar: "بني سويف", en: "Beni Suef" },
+      { ar: "المنيا", en: "Minya" },
+      { ar: "أسيوط", en: "Assiut" },
+      { ar: "سوهاج", en: "Sohag" },
+      { ar: "قنا", en: "Qena" },
+      { ar: "الأقصر", en: "Luxor" },
+      { ar: "أسوان", en: "Aswan" },
+      { ar: "البحر الأحمر", en: "Red Sea" },
+      { ar: "مطروح", en: "Matrouh" },
+      { ar: "الوادي الجديد", en: "New Valley" },
+      { ar: "شمال سيناء", en: "North Sinai" },
+      { ar: "جنوب سيناء", en: "South Sinai" },
+      { ar: "العاشر من رمضان", en: "10th of Ramadan" },
+      { ar: "6 أكتوبر", en: "6th of October" }
+    ];
+
+    const I18N = {
+      ar: {
+        langBtn: "English",
+        installPwa: "📲 تثبيت التطبيق",
+        pwaInstalled: "تم تثبيت التطبيق بنجاح",
+        wsConnecting: "جاري الاتصال بالبث المباشر...",
+        wsConnected: "بث مباشر متصل",
+        wsDisconnected: "انقطع البث المباشر — إعادة المحاولة...",
+        wsError: "تعذر الاتصال بالبث المباشر",
+        addCar: "+ أضف سيارة للمزاد",
+        sellerDash: "لوحة تحكم البائع",
+        activeAccount: "الحساب النشط:",
+        depositLabel: "تأمين",
+        currency: "ج.م",
+        topUpDeposit: "+ شحن التأمين",
+        transactions: "كشف الحساب",
+        newUser: "+ حساب جديد",
+        tabAll: "كل المزادات",
+        endedTabLabel: "نتائج المزادات المنتهية",
+        tabEv: "⚡ سيارات الكهرباء",
+        watchLabel: "المفضلة / المحفوظة",
+        cartLabel: "قائمة الشراء",
+        compareLabel: "مقارنة سيارتين",
+        exportEnded: "تصدير: المزادات المنتهية فقط",
+        exportAll: "تصدير: كل المزادات الظاهرة",
+        exportCsv: "تصدير CSV",
+        filterQPlaceholder: "بحث برقم Lot أو ماركة أو موديل أو شاسيه...",
+        typeAll: "كل أنواع المزادات",
+        typeUsedOpt: "مزاد السيارات المستعملة (USED)",
+        typeDealerOpt: "مزادات التجار والمعارض (DEALER)",
+        typeSpecialOpt: "مزادات خاصة — شركات وأساطيل (SPECIAL)",
+        filterBrandAll: "كل الماركات",
+        filterCityAll: "كل المحافظات",
+        fuelAll: "كل أنواع الوقود",
+        fuelPetrol: "بنزين",
+        fuelEv: "كهرباء",
+        fuelHybrid: "هايبرد",
+        fuelCng: "غاز طبيعي",
+        statusAll: "كل حالات المزاد",
+        statusLive: "جاري الآن (LIVE)",
+        statusEnded: "منتهي (ENDED)",
+        resetFilters: "إعادة ضبط",
+        quickType: "تصنيف سريع:",
+        chipAll: "الكل",
+        chipUsed: "مستعمل (USED)",
+        chipDealer: "تجار ومعارض (DEALER)",
+        chipSpecial: "مزادات خاصة (SPECIAL)",
+        emptyAuctions: "لا توجد سيارات مطابقة للفلتر الحالي.",
+        emptyEndedArchive: "لا توجد مزادات منتهية مطابقة للفلتر الحالي بعد.",
+        bidsWord: "مزايدة",
+        liveBadge: "🟢 جاري الآن",
+        endedBadge: "🔴 منتهي",
+        detailsBtn: "تفاصيل كاملة",
+        reportBtn: "تقرير النتيجة",
+        watchOn: "♥ محفوظة",
+        watchOff: "♡ حفظ",
+        cartOn: "✓ في الشراء",
+        cartOff: "🛒 أضف للشراء",
+        compareBtn: "⚖️ قارن",
+        startPrice: "البداية",
+        reqDeposit: "التأمين",
+        reservePrice: "الاحتياطي",
+        topBidder: "أعلى مزايدة",
+        bidNow: "زايد الآن",
+        buyNow: "شراء فوري",
+        auctionEndedMsg: "انتهى المزاد",
+        winnerMsg: "الفائز",
+        endNow: "إنهاء الآن",
+        deleteBtn: "حذف",
+        videoBadge: "🎥 فيديو",
+        unregisteredVin: "غير مسجل",
+        defaultBadge: "فحص معتمد",
+        duration48h: "مدة ثابتة: يومان (48 ساعة) • +2 دق في آخر دقيقتين",
+        remainingLabel: "المتبقي",
+        endedStatusLabel: "انتهى الوقت",
+        highestBidLabel: "أعلى مزايدة حالية",
+        finalPriceLabel: "السعر النهائي المسجل",
+        noBidsYet: "لا توجد مزايدات بعد",
+        autoBidTitle: "🤖 المزايدة الأوتوماتيك (Auto-Bid)",
+        autoBidPlaceholder: "حدك الأقصى (ج.م)",
+        setAutoBidBtn: "تفعيل أوتوماتيك",
+        cancelAutoBidBtn: "إلغاء",
+        activeAutoMax: "الحد الأقصى المفعل لحسابك",
+        recentBidsTitle: "📜 سجل المزايدات",
+        autoBadge: "أوتوماتيك",
+        manualBadge: "مباشرة",
+        archiveTitle: "🏁 نتائج المزادات المنتهية ودليل الأسعار",
+        archiveSubtitle: "مرجع شفاف لأسعار البيع الفعلية في السوق مع حماية خصوصية المشترين وتوضيح حالة السعر الاحتياطي.",
+        btnBackToLive: "← العودة للمزادات الجارية",
+        statEndedTotalLabel: "إجمالي المزادات المنتهية",
+        statSuccessRateLabel: "نسبة نجاح البيع",
+        statAvgSaleLabel: "متوسط سعر البيع",
+        statTopSaleLabel: "أعلى صفقة بيع",
+        soldBadge: "✅ تم البيع",
+        unsoldBadge: "⚠️ لم يصل للسعر الاحتياطي",
+        maskedWinnerLabel: "صاحب أعلى عرض",
+        noWinnerLabel: "بدون مزايدات",
+        sortNewest: "الترتيب: الأحدث انتهاءً",
+        sortPriceDesc: "السعر: من الأعلى للأقل",
+        sortPriceAsc: "السعر: من الأقل للأعلى",
+        sortBidsDesc: "الأكثر مزايدات",
+        layoutCardsBtn: "🗂️ عرض الكروت",
+        layoutTableBtn: "📋 عرض الجدول",
+        thVehicle: "السيارة / Lot",
+        thTypeCity: "التصنيف والمحافظة",
+        thSpecs: "المواصفات والفحص",
+        thOutcome: "حالة النتيجة",
+        thFinalPrice: "السعر النهائي",
+        thBidsWinner: "المزايدات والمشتري",
+        thActions: "إجراءات",
+        centerNotSpecified: "مركز الفحص: غير محدد",
+        centerPrefix: "🛡️ فحص معتمد:",
+        openMapBtn: "📍 اللوكيشن على الخريطة",
+        noMapBtn: "📍 اللوكيشن غير مضاف",
+        detectLocationBtn: "📍 موقعي الحالي",
+        openMapPickerBtn: "🗺️ فتح الخريطة",
+        locationPh: "رابط خرائط جوجل أو إحداثيات...",
+        modalAddTitle: "+ إضافة سيارة جديدة للمزاد",
+        lblFormAuctionType: "نوع المزاد *",
+        lblFormBrand: "الماركة *",
+        lblFormModel: "الموديل *",
+        lblFormYear: "سنة الصنع *",
+        lblFormColor: "لون السيارة",
+        optColorNone: "اختر اللون",
+        colorLabel: "اللون",
+        lblFormConditionBadge: "حالة السيارة / الشارة *",
+        optCondInspected: "فحص معتمد",
+        optCondZero: "جديدة (زيرو)",
+        optCondGood: "مستعملة بحالة جيدة",
+        optCondAccident: "حوادث / تصادم",
+        lblFormVin: "رقم الشاسيه (VIN)",
+        optPh: "اختياري",
+        lblFormRunStatus: "حالة التشغيل *",
+        optRunDrive: "تعمل وتسير (Run and Drive)",
+        optRunEngine: "يدور المحرك (Engine Start)",
+        optRunStationary: "تحتاج صيانة (Stationary)",
+        lblFormCity: "المحافظة *",
+        lblFormMileage: "الكيلومترات",
+        lblFormFuel: "نوع الوقود *",
+        lblFormTrans: "ناقل الحركة *",
+        optTransAuto: "أوتوماتيك (Automatic)",
+        optTransManual: "مانيوال (Manual)",
+        lblFormStartPrice: "سعر البداية (ج.م) *",
+        lblFormReserve: "السعر الاحتياطي Reserve (ج.م)",
+        lblFormIncrement: "قيمة الزيادة الأدنى (ج.م)",
+        lblFormDeposit: "التأمين المطلوب للمزايدة (ج.م)",
+        lblFormBuyNow: "سعر الشراء الفوري (ج.م)",
+        lblFormCenter: "🛡️ مركز الفحص المعتمد",
+        optCenterNone: "بدون / لم يُحدد",
+        lblFormLocation: "📍 لوكيشن مكان العربية (خرائط)",
+        lblFormImages: "صور السيارة (حتى 12 صورة)",
+        lblFormVideo: "فيديو السيارة (MP4 / MOV / WEBM)",
+        lblFormPdf: "تقرير الفحص (PDF)",
+        lblFormNotes: "ملاحظات الفحص والحالة",
+        inpNotesPh: "اذكر حالة البودي والموتور والفتيس وأي ملاحظات واضحة...",
+        btnCancelAdd: "إلغاء",
+        btnPublishAuction: "نشر المزاد الآن",
+        otherModelOpt: "أخرى / اكتب اسم الموديل...",
+        customModelPh: "اكتب اسم الموديل...",
+        modalSellerTitle: "لوحة تحكم البائع",
+        modalDepositTitle: "شحن رصيد التأمين",
+        lblDepositAmount: "المبلغ المراد إضافته (ج.م)",
+        btnCancelDeposit: "إلغاء",
+        btnConfirmDeposit: "تأكيد الشحن",
+        modalTxTitle: "كشف معاملات المحفظة والتأمين",
+        modalNewUserTitle: "إنشاء حساب جديد",
+        lblNewUserName: "الاسم الكامل *",
+        lblNewUserPhone: "رقم الهاتف *",
+        lblNewUserRole: "الدور",
+        lblNewUserDeposit: "رصيد تأمين ابتدائي (ج.م)",
+        btnCancelUser: "إلغاء",
+        btnCreateUser: "إنشاء الحساب",
+        modalCompareTitle: "⚖️ مقارنة سيارتين",
+      },
+      en: {
+        langBtn: "العربية",
+        installPwa: "📲 Install App",
+        pwaInstalled: "App installed successfully",
+        wsConnecting: "Connecting to live stream...",
+        wsConnected: "Live Stream Connected",
+        wsDisconnected: "Live stream lost — reconnecting...",
+        wsError: "Live stream connection error",
+        addCar: "+ Add Car to Auction",
+        sellerDash: "Seller Dashboard",
+        activeAccount: "Active Account:",
+        depositLabel: "Deposit",
+        currency: "EGP",
+        topUpDeposit: "+ Top Up Deposit",
+        transactions: "Transactions",
+        newUser: "+ New Account",
+        tabAll: "All Auctions",
+        endedTabLabel: "Ended Auction Results",
+        tabEv: "⚡ Electric Vehicles",
+        watchLabel: "Saved / Watchlist",
+        cartLabel: "Buying Cart",
+        compareLabel: "Compare 2 Cars",
+        exportEnded: "Export: Ended Auctions Only",
+        exportAll: "Export: All Visible Auctions",
+        exportCsv: "Export CSV",
+        filterQPlaceholder: "Search by Lot #, make, model, or VIN...",
+        typeAll: "All Auction Types",
+        typeUsedOpt: "Used Car Auction (USED)",
+        typeDealerOpt: "Dealer & Showroom Auction (DEALER)",
+        typeSpecialOpt: "Special / Fleet Auction (SPECIAL)",
+        filterBrandAll: "All Makes / Brands",
+        filterCityAll: "All Governorates",
+        fuelAll: "All Fuel Types",
+        fuelPetrol: "Petrol",
+        fuelEv: "Electric",
+        fuelHybrid: "Hybrid",
+        fuelCng: "Natural Gas",
+        statusAll: "All Auction Statuses",
+        statusLive: "Live Now (LIVE)",
+        statusEnded: "Ended (ENDED)",
+        resetFilters: "Reset",
+        quickType: "Quick Filter:",
+        chipAll: "All",
+        chipUsed: "Used (USED)",
+        chipDealer: "Dealer (DEALER)",
+        chipSpecial: "Special (SPECIAL)",
+        emptyAuctions: "No vehicles match the current filter.",
+        emptyEndedArchive: "No ended auctions match the current filter yet.",
+        bidsWord: "bids",
+        liveBadge: "🟢 LIVE",
+        endedBadge: "🔴 ENDED",
+        detailsBtn: "Full Details",
+        reportBtn: "Result Sheet",
+        watchOn: "♥ Saved",
+        watchOff: "♡ Save",
+        cartOn: "✓ In Cart",
+        cartOff: "🛒 Add to Cart",
+        compareBtn: "⚖️ Compare",
+        startPrice: "Start",
+        reqDeposit: "Deposit",
+        reservePrice: "Reserve",
+        topBidder: "Highest Bid",
+        bidNow: "Bid Now",
+        buyNow: "Buy Now",
+        auctionEndedMsg: "Auction Ended",
+        winnerMsg: "Winner",
+        endNow: "End Now",
+        deleteBtn: "Delete",
+        videoBadge: "🎥 Video",
+        unregisteredVin: "Not registered",
+        defaultBadge: "Inspected",
+        duration48h: "Fixed: 2 Days (48h) • +2m if bid in last 2m",
+        remainingLabel: "Remaining",
+        endedStatusLabel: "Time Expired",
+        highestBidLabel: "Highest Bid",
+        finalPriceLabel: "Final Recorded Price",
+        noBidsYet: "No bids yet",
+        autoBidTitle: "🤖 Auto-Bid (Proxy Bidding)",
+        autoBidPlaceholder: "Max cap (EGP)",
+        setAutoBidBtn: "Set Auto-Bid",
+        cancelAutoBidBtn: "Cancel",
+        activeAutoMax: "Your active max cap",
+        recentBidsTitle: "📜 Bid History",
+        autoBadge: "Auto",
+        manualBadge: "Manual",
+        archiveTitle: "🏁 Ended Auction Results & Price Guide",
+        archiveSubtitle: "Transparent market sale reference with buyer privacy masking and reserve-price outcome status.",
+        btnBackToLive: "← Back to Live Auctions",
+        statEndedTotalLabel: "Total Ended Auctions",
+        statSuccessRateLabel: "Sell-Through Rate",
+        statAvgSaleLabel: "Average Sale Price",
+        statTopSaleLabel: "Highest Sale",
+        soldBadge: "✅ SOLD",
+        unsoldBadge: "⚠️ Reserve Not Met",
+        maskedWinnerLabel: "Top Bidder",
+        noWinnerLabel: "No bids",
+        sortNewest: "Sort: Most Recent",
+        sortPriceDesc: "Price: High to Low",
+        sortPriceAsc: "Price: Low to High",
+        sortBidsDesc: "Most Bids",
+        layoutCardsBtn: "🗂️ Cards View",
+        layoutTableBtn: "📋 Table View",
+        thVehicle: "Vehicle / Lot",
+        thTypeCity: "Type & City",
+        thSpecs: "Specs & Inspection",
+        thOutcome: "Outcome",
+        thFinalPrice: "Final Price",
+        thBidsWinner: "Bids & Buyer",
+        thActions: "Actions",
+        centerNotSpecified: "Inspection Center: Not specified",
+        centerPrefix: "🛡️ Certified Center:",
+        openMapBtn: "📍 Map Location",
+        noMapBtn: "📍 No Map Link",
+        detectLocationBtn: "📍 Current Location",
+        openMapPickerBtn: "🗺️ Open Maps",
+        locationPh: "Google Maps URL or coordinates...",
+        modalAddTitle: "+ Add New Car to Auction",
+        lblFormAuctionType: "Auction Type *",
+        lblFormBrand: "Make / Brand *",
+        lblFormModel: "Model *",
+        lblFormYear: "Year *",
+        lblFormColor: "Car Color",
+        optColorNone: "Select Color",
+        colorLabel: "Color",
+        lblFormConditionBadge: "Vehicle Condition *",
+        optCondInspected: "Inspected",
+        optCondZero: "Brand New (Zero)",
+        optCondGood: "Used — Good Condition",
+        optCondAccident: "Salvage / Accident",
+        lblFormVin: "VIN Number",
+        optPh: "Optional",
+        lblFormRunStatus: "Run Status *",
+        optRunDrive: "Run and Drive",
+        optRunEngine: "Engine Start",
+        optRunStationary: "Stationary",
+        lblFormCity: "Governorate / City *",
+        lblFormMileage: "Mileage (km)",
+        lblFormFuel: "Fuel Type *",
+        lblFormTrans: "Transmission *",
+        optTransAuto: "Automatic",
+        optTransManual: "Manual",
+        lblFormStartPrice: "Starting Price (EGP) *",
+        lblFormReserve: "Reserve Price (EGP)",
+        lblFormIncrement: "Min Increment (EGP)",
+        lblFormDeposit: "Required Deposit (EGP)",
+        lblFormBuyNow: "Buy Now Price (EGP)",
+        lblFormCenter: "🛡️ Certified Inspection Center",
+        optCenterNone: "None / Not Specified",
+        lblFormLocation: "📍 Vehicle Map Location",
+        lblFormImages: "Car Photos (up to 12)",
+        lblFormVideo: "Car Video (MP4 / MOV / WEBM)",
+        lblFormPdf: "Inspection Report (PDF)",
+        lblFormNotes: "Inspection & Condition Notes",
+        inpNotesPh: "Describe body, engine, transmission, and clear notes...",
+        btnCancelAdd: "Cancel",
+        btnPublishAuction: "Publish Auction",
+        otherModelOpt: "Other / Enter custom model...",
+        customModelPh: "Enter model name...",
+        modalSellerTitle: "Seller Dashboard",
+        modalDepositTitle: "Top Up Security Deposit",
+        lblDepositAmount: "Amount to add (EGP)",
+        btnCancelDeposit: "Cancel",
+        btnConfirmDeposit: "Confirm Top-Up",
+        modalTxTitle: "Wallet & Deposit Transactions",
+        modalNewUserTitle: "Create New Account",
+        lblNewUserName: "Full Name *",
+        lblNewUserPhone: "Phone Number *",
+        lblNewUserRole: "Role",
+        lblNewUserDeposit: "Initial Deposit (EGP)",
+        btnCancelUser: "Cancel",
+        btnCreateUser: "Create Account",
+        modalCompareTitle: "⚖️ Compare 2 Vehicles",
+      },
+    };
+
+    const AUCTION_TYPE_LABELS = {
+      USED: { ar: "مزاد مستعمل", en: "Used Car" },
+      DEALER: { ar: "تجار ومعارض", en: "Dealer Auction" },
+      SPECIAL: { ar: "مزاد خاص", en: "Special Auction" },
+    };
+
+    const FUEL_MAP = {
+      "بنزين": "Petrol",
+      "كهرباء": "Electric",
+      "هايبرد": "Hybrid",
+      "غاز طبيعي": "Natural Gas",
+      "Petrol": "بنزين",
+      "Electric": "كهرباء",
+      "Hybrid": "هايبرد",
+      "Natural Gas": "غاز طبيعي",
+    };
+
+    const CITY_MAP = Object.fromEntries(EGYPT_GOVERNORATES.map(g => [g.ar, g.en]));
+    const REVERSE_CITY_MAP = Object.fromEntries(EGYPT_GOVERNORATES.map(g => [g.en.toLowerCase(), g.ar]));
+
+    function translateFuel(val) {
+      const s = String(val || "").trim();
+      if (!s) return "-";
+      return FUEL_MAP[s] || s;
+    }
+
+    function translateCity(val) {
+      const s = String(val || "").trim();
+      if (!s) return "-";
+      if (lang === "en") return CITY_MAP[s] || s;
+      return REVERSE_CITY_MAP[s.toLowerCase()] || s;
+    }
+
+    function translateBadgeOrRun(val) {
+      const s = String(val || "").trim();
+      if (lang === "en") {
+        if (s === "فحص معتمد") return "Inspected";
+        if (s === "حوادث / تصادم") return "Salvage / Accident";
+        if (s === "جديدة (زيرو)") return "Brand New";
+        if (s === "مستعملة بحالة جيدة") return "Good Condition";
+        if (s.includes("Engine")) return "⚙️ Engine Start";
+        if (s.includes("Stationary")) return "🔧 Stationary";
+        return "✅ Run and Drive";
+      } else {
+        if (s === "Inspected") return "فحص معتمد";
+        if (s === "Salvage / Accident") return "حوادث / تصادم";
+        if (s === "Brand New") return "جديدة (زيرو)";
+        if (s === "Good Condition") return "مستعملة بحالة جيدة";
+        if (s.includes("Engine")) return "⚙️ يدور المحرك";
+        if (s.includes("Stationary")) return "🔧 تحتاج صيانة";
+        return "✅ تعمل وتسير";
+      }
+    }
+
+    function sanitizeMapUrl(rawUrl) {
+      const val = String(rawUrl || "").trim();
+      if (!val) return "";
+      const coordMatch = val.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+      if (coordMatch) {
+        return `https://www.google.com/maps?q=${encodeURIComponent(`${coordMatch[1]},${coordMatch[2]}`)}`;
+      }
+      if (/^https?:\/\//i.test(val)) return val;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(val)}`;
+    }
+
+    function resolveMediaUrl(path) {
+      const raw = String(path || "").trim();
+      if (!raw) return "./logo.jpg";
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return `${API_URL}${raw.startsWith("/") ? "" : "/"}${raw}`;
+    }
+
+    function fillCurrentLocation() {
+      const inp = document.getElementById("inpLocation");
+      if (!navigator.geolocation) {
+        showToast(lang === "en" ? "Geolocation is not supported in this browser" : "المتصفح لا يدعم تحديد الموقع الجغرافي");
+        return;
+      }
+      showToast(lang === "en" ? "Detecting current location..." : "جاري تحديد موقعك الحالي...");
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          inp.value = `https://www.google.com/maps?q=${lat},${lng}`;
+          showToast(lang === "en" ? "Location link added" : "تمت إضافة رابط موقعك الحالي");
+        },
+        () => {
+          showToast(lang === "en" ? "Please allow location permission or paste a Google Maps link" : "يرجى السماح بالوصول للموقع أو لصق رابط الخريطة");
+        }
+      );
+    }
+
+    function openLocationInMaps() {
+      const inp = document.getElementById("inpLocation");
+      const city = translateCity(document.getElementById("selCity")?.value || "القاهرة");
+      const url = sanitizeMapUrl(inp.value) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(city + " Egypt")}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function maskBidderName(name) {
+      const clean = String(name || "").trim();
+      if (!clean) return t("noWinnerLabel");
+      const parts = clean.split(/\s+/);
+      if (parts.length === 1) {
+        return parts[0].length <= 2 ? `${parts[0][0]}***` : `${parts[0].slice(0, 2)}***`;
+      }
+      return `${parts[0]} ${parts[1][0]}***`;
+    }
+
+    function maskVin(vin) {
+      const clean = String(vin || "").trim();
+      if (!clean) return t("unregisteredVin");
+      if (clean.length <= 5) return "*****";
+      return `${clean.slice(0, -5)}*****`;
+    }
+
+    function getAuctionFinalPrice(auction) {
+      const raw = auction.final_price ?? auction.winning_bid ?? auction.current_price ?? auction.starting_price ?? 0;
+      return Number(raw || 0);
+    }
+
+    function isAuctionSold(auction) {
+      if (String(auction.outcome || "").toUpperCase() === "SOLD") return true;
+      if (String(auction.outcome || "").toUpperCase() === "RESERVE_NOT_MET") return false;
+      const finalVal = getAuctionFinalPrice(auction);
+      const bidsCount = Number(auction.bids_count || 0);
+      const reserve = Number(auction.reserve_price || 0);
+      if (bidsCount <= 0 && !auction.winner_name) return false;
+      if (reserve > 0) return finalVal >= reserve;
+      return bidsCount > 0 || Boolean(auction.winner_name);
+    }
+
+    let allAuctions = [];
+    let allUsers = [];
+    let currentUserId = Number(localStorage.getItem("kopart_user_id") || 1);
+    let quickView = "ALL";
+    let archiveOutcomeFilter = "ALL";
+    let archiveLayout = "TABLE";
+    let lang = localStorage.getItem("kopart_lang") || "ar";
+    let watchlist = JSON.parse(localStorage.getItem("kopart_watch") || "[]");
+    let cart = JSON.parse(localStorage.getItem("kopart_cart") || "[]");
+    let compareList = [];
+    let ws = null;
+    let wsConnected = false;
+
+    function t(key) {
+      return I18N[lang]?.[key] ?? I18N.ar[key] ?? key;
+    }
+
+    function populateBrandsAndCities() {
+      const brandKeys = Object.keys(CAR_CATALOG);
+
+      const selBrand = document.getElementById("selBrand");
+      const prevModalBrand = selBrand.value || "Hyundai";
+      selBrand.innerHTML = brandKeys.map(key => {
+        const label = lang === "ar" ? CAR_CATALOG[key].ar : key;
+        return `<option value="${key}">${label}</option>`;
+      }).join("");
+      selBrand.value = CAR_CATALOG[prevModalBrand] ? prevModalBrand : "Hyundai";
+
+      const filterBrand = document.getElementById("filterBrand");
+      const prevFilterBrand = filterBrand.value;
+      filterBrand.innerHTML = `<option value="">${t("filterBrandAll")}</option>` +
+        brandKeys.filter(k => k !== "Other").map(key => {
+          const label = lang === "ar" ? CAR_CATALOG[key].ar : key;
+          return `<option value="${key}">${label}</option>`;
+        }).join("");
+      filterBrand.value = prevFilterBrand;
+
+      const selCity = document.getElementById("selCity");
+      const prevModalCity = selCity.value || "القاهرة";
+      selCity.innerHTML = EGYPT_GOVERNORATES.map(g => {
+        const label = lang === "ar" ? `${g.ar} (${g.en})` : `${g.en} (${g.ar})`;
+        return `<option value="${g.ar}">${label}</option>`;
+      }).join("");
+      selCity.value = prevModalCity;
+
+      const filterCity = document.getElementById("filterCity");
+      const prevFilterCity = filterCity.value;
+      filterCity.innerHTML = `<option value="">${t("filterCityAll")}</option>` +
+        EGYPT_GOVERNORATES.map(g => {
+          const label = lang === "ar" ? g.ar : g.en;
+          return `<option value="${g.ar}">${label}</option>`;
+        }).join("");
+      filterCity.value = prevFilterCity;
+
+      onBrandSelectChange(true);
+    }
+
+    function onBrandSelectChange(preserveCurrent = false) {
+      const brandKey = document.getElementById("selBrand").value || "Hyundai";
+      const info = CAR_CATALOG[brandKey] || CAR_CATALOG["Other"];
+      const selModel = document.getElementById("selModel");
+      const selYear = document.getElementById("selYear");
+      const prevModel = selModel.value;
+      const prevYear = selYear.value;
+
+      const modelsOpts = info.models.map(m => `<option value="${m}">${m}</option>`).join("") +
+        `<option value="__CUSTOM__">${t("otherModelOpt")}</option>`;
+      selModel.innerHTML = modelsOpts;
+
+      if (preserveCurrent && prevModel && [...selModel.options].some(o => o.value === prevModel)) {
+        selModel.value = prevModel;
+      }
+
+      const years = [];
+      for (let y = info.maxYear; y >= info.minYear; y--) {
+        years.push(`<option value="${y}">${y}</option>`);
+      }
+      selYear.innerHTML = years.join("");
+      if (preserveCurrent && prevYear && [...selYear.options].some(o => o.value === prevYear)) {
+        selYear.value = prevYear;
+      } else if ([...selYear.options].some(o => o.value === "2024")) {
+        selYear.value = "2024";
+      }
+
+      if (!preserveCurrent && info.defaultFuel) {
+        document.getElementById("selFormFuel").value = info.defaultFuel;
+      }
+
+      onModelSelectChange();
+    }
+
+    function onModelSelectChange() {
+      const selModel = document.getElementById("selModel");
+      const customInp = document.getElementById("inpCustomModel");
+      const isCustom = selModel.value === "__CUSTOM__";
+      customInp.style.display = isCustom ? "block" : "none";
+      customInp.required = isCustom;
+      customInp.placeholder = t("customModelPh");
+
+      const mLower = (selModel.value || "").toLowerCase();
+      if (mLower.includes("(ev)") || mLower.includes("zs ev") || mLower.includes("model ")) {
+        document.getElementById("selFormFuel").value = "كهرباء";
+      } else if (mLower.includes("hybrid")) {
+        document.getElementById("selFormFuel").value = "هايبرد";
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function formatEGP(num) {
+      return `${Number(num || 0).toLocaleString("en-US")} ${t("currency")}`;
+    }
+
+    function parseServerDate(isoStr) {
+      if (!isoStr) return null;
+      const hasTz = /[zZ]|[+-]\d{2}:?\d{2}$/.test(isoStr);
+      return new Date(hasTz ? isoStr : `${isoStr}Z`);
+    }
+
+    function computeRemaining(endsAtIso, status) {
+      if (status !== "LIVE") {
+        return { text: t("endedStatusLabel"), urgent: false, expired: true };
+      }
+      const endDate = parseServerDate(endsAtIso);
+      if (!endDate || Number.isNaN(endDate.getTime())) {
+        return { text: "48:00:00", urgent: false, expired: false };
+      }
+      const diffSec = Math.max(0, Math.floor((endDate.getTime() - Date.now()) / 1000));
+      const days = Math.floor(diffSec / 86400);
+      const hours = Math.floor((diffSec % 86400) / 3600);
+      const mins = Math.floor((diffSec % 3600) / 60);
+      const secs = diffSec % 60;
+      const pad = n => String(n).padStart(2, "0");
+      const text = days > 0
+        ? `${days}${lang === "en" ? "d" : "ي"} ${pad(hours)}:${pad(mins)}:${pad(secs)}`
+        : `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      return { text, urgent: diffSec <= 120 && diffSec > 0, expired: diffSec <= 0 };
+    }
+
+    function refreshCountdownsOnly() {
+      allAuctions.forEach(a => {
+        const el = document.getElementById(`countdown_${a.id}`);
+        if (!el) return;
+        const info = computeRemaining(a.ends_at, a.status);
+        el.textContent = info.text;
+        el.classList.toggle("urgent", info.urgent);
+      });
+    }
+
+    function normalizeType(val) {
+      const upper = String(val || "USED").trim().toUpperCase();
+      if (["USED", "DEALER", "SPECIAL"].includes(upper)) return upper;
+      if (String(val || "").includes("تجار") || String(val || "").includes("معارض")) return "DEALER";
+      if (String(val || "").includes("خاص")) return "SPECIAL";
+      return "USED";
+    }
+
+    function getAuctionTypeLabel(typeCode) {
+      const code = normalizeType(typeCode);
+      return AUCTION_TYPE_LABELS[code]?.[lang] || AUCTION_TYPE_LABELS[code]?.ar || code;
+    }
+
+    function updateEndedCounterBadge() {
+      const endedTotal = allAuctions.filter(a => a.status === "ENDED").length;
+      document.getElementById("endedCount").textContent = endedTotal;
+    }
+
+    function isArchiveModeActive() {
+      return quickView === "ENDED" || document.getElementById("filterStatus").value === "ENDED";
+    }
+
+    function setArchiveOutcomeFilter(outcome) {
+      archiveOutcomeFilter = outcome;
+      document.getElementById("archChipAll").classList.toggle("active", outcome === "ALL");
+      document.getElementById("archChipSold").classList.toggle("active", outcome === "SOLD");
+      document.getElementById("archChipUnsold").classList.toggle("active", outcome === "UNSOLD");
+      renderAuctions();
+    }
+
+    function toggleArchiveLayout() {
+      archiveLayout = archiveLayout === "TABLE" ? "CARDS" : "TABLE";
+      document.getElementById("btnToggleArchiveLayout").textContent =
+        archiveLayout === "TABLE" ? t("layoutCardsBtn") : t("layoutTableBtn");
+      renderAuctions();
+    }
+
+    function sortArchiveList(list) {
+      const mode = document.getElementById("archiveSortSelect")?.value || "NEWEST";
+      const copy = [...list];
+      if (mode === "PRICE_DESC") {
+        copy.sort((a, b) => getAuctionFinalPrice(b) - getAuctionFinalPrice(a));
+      } else if (mode === "PRICE_ASC") {
+        copy.sort((a, b) => getAuctionFinalPrice(a) - getAuctionFinalPrice(b));
+      } else if (mode === "BIDS_DESC") {
+        copy.sort((a, b) => Number(b.bids_count || 0) - Number(a.bids_count || 0));
+      } else {
+        copy.sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+      }
+      return copy;
+    }
+
+    function updateArchiveSummary(endedItems) {
+      const summaryEl = document.getElementById("archiveSummary");
+      const active = isArchiveModeActive();
+      summaryEl.classList.toggle("show", active);
+      if (!active) return;
+
+      const soldItems = endedItems.filter(isAuctionSold);
+      const unsoldItems = endedItems.filter(a => !isAuctionSold(a));
+      const totalVolume = soldItems.reduce((sum, a) => sum + getAuctionFinalPrice(a), 0);
+      const avgSale = soldItems.length ? Math.round(totalVolume / soldItems.length) : 0;
+      const topSale = soldItems.reduce((max, a) => Math.max(max, getAuctionFinalPrice(a)), 0);
+      const successRate = endedItems.length ? Math.round((soldItems.length / endedItems.length) * 100) : 0;
+
+      document.getElementById("statEndedTotalVal").textContent = endedItems.length;
+      document.getElementById("statEndedTotalSub").textContent = lang === "en"
+        ? `${soldItems.length} sold • ${unsoldItems.length} unsold`
+        : `${soldItems.length} مباعة • ${unsoldItems.length} لم تصل للاحتياطي`;
+
+      document.getElementById("statSuccessRateVal").textContent = `${successRate}%`;
+      document.getElementById("statSuccessRateSub").textContent = lang === "en"
+        ? "Sell-through rate"
+        : "من إجمالي السيارات المنتهية";
+
+      document.getElementById("statAvgSaleVal").textContent = formatEGP(avgSale);
+      document.getElementById("statAvgSaleSub").textContent = lang === "en"
+        ? "Based on sold vehicles"
+        : "متوسط الصفقات المباعة فعلياً";
+
+      document.getElementById("statTopSaleVal").textContent = formatEGP(topSale);
+      document.getElementById("statTopSaleSub").textContent = lang === "en"
+        ? `Total Volume: ${formatEGP(totalVolume)}`
+        : `إجمالي المبيعات: ${formatEGP(totalVolume)}`;
+
+      document.getElementById("archCountAll").textContent = endedItems.length;
+      document.getElementById("archCountSold").textContent = soldItems.length;
+      document.getElementById("archCountUnsold").textContent = unsoldItems.length;
+    }
+
+    function applyLanguageUI() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      document.getElementById("langBtn").textContent = t("langBtn");
+      document.getElementById("btnInstallPwa").textContent = t("installPwa");
+      document.getElementById("btnAddCar").textContent = t("addCar");
+      document.getElementById("btnSellerDash").textContent = t("sellerDash");
+      document.getElementById("lblActiveAccount").textContent = t("activeAccount");
+      document.getElementById("btnDeposit").textContent = t("topUpDeposit");
+      document.getElementById("btnTransactions").textContent = t("transactions");
+      document.getElementById("btnNewUser").textContent = t("newUser");
+
+      document.getElementById("tabAll").textContent = t("tabAll");
+      document.getElementById("txtEndedTabLabel").textContent = t("endedTabLabel");
+      document.getElementById("tabEv").textContent = t("tabEv");
+      document.getElementById("txtWatchLabel").textContent = t("watchLabel");
+      document.getElementById("txtCartLabel").textContent = t("cartLabel");
+      document.getElementById("txtCompareLabel").textContent = t("compareLabel");
+
+      document.getElementById("archiveTitle").textContent = t("archiveTitle");
+      document.getElementById("archiveSubtitle").textContent = t("archiveSubtitle");
+      document.getElementById("btnBackToLive").textContent = t("btnBackToLive");
+      document.getElementById("statEndedTotalLabel").textContent = t("statEndedTotalLabel");
+      document.getElementById("statSuccessRateLabel").textContent = t("statSuccessRateLabel");
+      document.getElementById("statAvgSaleLabel").textContent = t("statAvgSaleLabel");
+      document.getElementById("statTopSaleLabel").textContent = t("statTopSaleLabel");
+
+      document.getElementById("sortNewest").textContent = t("sortNewest");
+      document.getElementById("sortPriceDesc").textContent = t("sortPriceDesc");
+      document.getElementById("sortPriceAsc").textContent = t("sortPriceAsc");
+      document.getElementById("sortBidsDesc").textContent = t("sortBidsDesc");
+      document.getElementById("btnToggleArchiveLayout").textContent =
+        archiveLayout === "TABLE" ? t("layoutCardsBtn") : t("layoutTableBtn");
+
+      document.getElementById("optExportEnded").textContent = t("exportEnded");
+      document.getElementById("optExportAll").textContent = t("exportAll");
+      document.getElementById("btnExportCsv").textContent = t("exportCsv");
+
+      document.getElementById("filterQ").placeholder = t("filterQPlaceholder");
+      document.getElementById("optTypeAll").textContent = t("typeAll");
+      document.getElementById("optTypeUsed").textContent = t("typeUsedOpt");
+      document.getElementById("optTypeDealer").textContent = t("typeDealerOpt");
+      document.getElementById("optTypeSpecial").textContent = t("typeSpecialOpt");
+
+      document.getElementById("optFuelAll").textContent = t("fuelAll");
+      document.getElementById("optFuelPetrol").textContent = t("fuelPetrol");
+      document.getElementById("optFuelEv").textContent = t("fuelEv");
+      document.getElementById("optFuelHybrid").textContent = t("fuelHybrid");
+      document.getElementById("optFuelCng").textContent = t("fuelCng");
+
+      document.getElementById("optStatusAll").textContent = t("statusAll");
+      document.getElementById("optStatusLive").textContent = t("statusLive");
+      document.getElementById("optStatusEnded").textContent = t("statusEnded");
+      document.getElementById("btnResetFilters").textContent = t("resetFilters");
+
+      document.getElementById("lblQuickType").textContent = t("quickType");
+      document.getElementById("chipAll").textContent = t("chipAll");
+      document.getElementById("chipUsed").textContent = t("chipUsed");
+      document.getElementById("chipDealer").textContent = t("chipDealer");
+      document.getElementById("chipSpecial").textContent = t("chipSpecial");
+
+      document.getElementById("modalAddTitle").textContent = t("modalAddTitle");
+      document.getElementById("lblFormAuctionType").textContent = t("lblFormAuctionType");
+      document.getElementById("optModalTypeUsed").textContent = t("typeUsedOpt");
+      document.getElementById("optModalTypeDealer").textContent = t("typeDealerOpt");
+      document.getElementById("optModalTypeSpecial").textContent = t("typeSpecialOpt");
+      document.getElementById("lblFormBrand").textContent = t("lblFormBrand");
+      document.getElementById("lblFormModel").textContent = t("lblFormModel");
+      document.getElementById("lblFormYear").textContent = t("lblFormYear");
+      document.getElementById("lblFormColor").textContent = t("lblFormColor");
+      document.getElementById("optColorNone").textContent = t("optColorNone");
+      document.getElementById("lblFormConditionBadge").textContent = t("lblFormConditionBadge");
+      document.getElementById("optCondInspected").textContent = t("optCondInspected");
+      document.getElementById("optCondZero").textContent = t("optCondZero");
+      document.getElementById("optCondGood").textContent = t("optCondGood");
+      document.getElementById("optCondAccident").textContent = t("optCondAccident");
+      document.getElementById("lblFormVin").textContent = t("lblFormVin");
+      document.getElementById("inpVin").placeholder = t("optPh");
+      document.getElementById("lblFormRunStatus").textContent = t("lblFormRunStatus");
+      document.getElementById("optRunDrive").textContent = t("optRunDrive");
+      document.getElementById("optRunEngine").textContent = t("optRunEngine");
+      document.getElementById("optRunStationary").textContent = t("optRunStationary");
+      document.getElementById("lblFormCity").textContent = t("lblFormCity");
+      document.getElementById("lblFormMileage").textContent = t("lblFormMileage");
+      document.getElementById("lblFormFuel").textContent = t("lblFormFuel");
+      document.getElementById("optModalFuelPetrol").textContent = t("fuelPetrol");
+      document.getElementById("optModalFuelEv").textContent = t("fuelEv");
+      document.getElementById("optModalFuelHybrid").textContent = t("fuelHybrid");
+      document.getElementById("optModalFuelCng").textContent = t("fuelCng");
+      document.getElementById("lblFormTrans").textContent = t("lblFormTrans");
+      document.getElementById("optTransAuto").textContent = t("optTransAuto");
+      document.getElementById("optTransManual").textContent = t("optTransManual");
+      document.getElementById("lblFormStartPrice").textContent = t("lblFormStartPrice");
+      document.getElementById("lblFormReserve").textContent = t("lblFormReserve");
+      document.getElementById("inpReserve").placeholder = t("optPh");
+      document.getElementById("lblFormIncrement").textContent = t("lblFormIncrement");
+      document.getElementById("lblFormDeposit").textContent = t("lblFormDeposit");
+      document.getElementById("lblFormBuyNow").textContent = t("lblFormBuyNow");
+      document.getElementById("inpBuyNow").placeholder = t("optPh");
+      document.getElementById("lblFormCenter").textContent = t("lblFormCenter");
+      document.getElementById("optCenterNone").textContent = t("optCenterNone");
+      document.getElementById("lblFormLocation").textContent = t("lblFormLocation");
+      document.getElementById("inpLocation").placeholder = t("locationPh");
+      document.getElementById("btnDetectLocation").textContent = t("detectLocationBtn");
+      document.getElementById("btnOpenMapPicker").textContent = t("openMapPickerBtn");
+      document.getElementById("lblFormImages").textContent = t("lblFormImages");
+      document.getElementById("lblFormVideo").textContent = t("lblFormVideo");
+      document.getElementById("lblFormPdf").textContent = t("lblFormPdf");
+      document.getElementById("lblFormNotes").textContent = t("lblFormNotes");
+      document.getElementById("inpNotes").placeholder = t("inpNotesPh");
+      document.getElementById("btnCancelAdd").textContent = t("btnCancelAdd");
+      document.getElementById("btnPublishAuction").textContent = t("btnPublishAuction");
+
+      document.getElementById("modalSellerTitle").textContent = t("modalSellerTitle");
+      document.getElementById("modalDepositTitle").textContent = t("modalDepositTitle");
+      document.getElementById("lblDepositAmount").textContent = t("lblDepositAmount");
+      document.getElementById("btnCancelDeposit").textContent = t("btnCancelDeposit");
+      document.getElementById("btnConfirmDeposit").textContent = t("btnConfirmDeposit");
+      document.getElementById("modalTxTitle").textContent = t("modalTxTitle");
+      document.getElementById("modalNewUserTitle").textContent = t("modalNewUserTitle");
+      document.getElementById("lblNewUserName").textContent = t("lblNewUserName");
+      document.getElementById("lblNewUserPhone").textContent = t("lblNewUserPhone");
+      document.getElementById("lblNewUserRole").textContent = t("lblNewUserRole");
+      document.getElementById("lblNewUserDeposit").textContent = t("lblNewUserDeposit");
+      document.getElementById("btnCancelUser").textContent = t("btnCancelUser");
+      document.getElementById("btnCreateUser").textContent = t("btnCreateUser");
+      document.getElementById("modalCompareTitle").textContent = t("modalCompareTitle");
+
+      populateBrandsAndCities();
+
+      const wsBadge = document.getElementById("wsBadge");
+      const wsText = document.getElementById("wsText");
+      wsText.textContent = wsConnected ? t("wsConnected") : t("wsConnecting");
+      if (wsConnected) wsBadge.classList.remove("offline");
+      else wsBadge.classList.add("offline");
+
+      renderActiveUserInfo();
+      renderAuctions();
+    }
+
+    function toggleLanguage() {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("kopart_lang", lang);
+      applyLanguageUI();
+    }
+
+    function updateBadges() {
+      document.getElementById("watchCount").textContent = watchlist.length;
+      document.getElementById("cartCount").textContent = cart.length;
+      localStorage.setItem("kopart_watch", JSON.stringify(watchlist));
+      localStorage.setItem("kopart_cart", JSON.stringify(cart));
+    }
+
+    async function loadUsers() {
+      try {
+        const res = await fetch(`${API_URL}/users/`);
+        if (!res.ok) return;
+        allUsers = await res.json();
+        const select = document.getElementById("activeUserSelect");
+        select.innerHTML = "";
+        allUsers.forEach(u => {
+          const opt = document.createElement("option");
+          opt.value = u.id;
+          opt.textContent = `${u.full_name} (${u.phone})`;
+          if (Number(u.id) === Number(currentUserId)) opt.selected = true;
+          select.appendChild(opt);
+        });
+        if (allUsers.length && !allUsers.some(u => Number(u.id) === Number(currentUserId))) {
+          currentUserId = allUsers[0].id;
+          select.value = currentUserId;
+        }
+        renderActiveUserInfo();
+      } catch (err) { console.error(err); }
+    }
+
+    function renderActiveUserInfo() {
+      const u = allUsers.find(x => Number(x.id) === Number(currentUserId));
+      if (!u) return;
+      document.getElementById("userRolePill").textContent = u.role || "BOTH";
+      document.getElementById("userDepositPill").textContent = `${t("depositLabel")}: ${formatEGP(u.deposit_balance)}`;
+    }
+
+    function onUserChanged() {
+      currentUserId = Number(document.getElementById("activeUserSelect").value);
+      localStorage.setItem("kopart_user_id", currentUserId);
+      renderActiveUserInfo();
+      renderAuctions();
+    }
+
+    async function loadAuctions() {
+      try {
+        const selectedType = document.getElementById("filterAuctionType").value;
+        const url = selectedType
+          ? `${API_URL}/auctions/?auction_type=${encodeURIComponent(selectedType)}`
+          : `${API_URL}/auctions/`;
+        const res = await fetch(url);
+        if (!res.ok) return;
+        allAuctions = await res.json();
+        updateEndedCounterBadge();
+        applyFiltersAndRender();
+      } catch (err) { console.error(err); }
+    }
+
+    function onFilterDropdownChange() {
+      const val = document.getElementById("filterAuctionType").value;
+      syncQuickTypeChips(val);
+      loadAuctions();
+    }
+
+    function selectQuickAuctionType(typeVal) {
+      document.getElementById("filterAuctionType").value = typeVal;
+      syncQuickTypeChips(typeVal);
+      loadAuctions();
+    }
+
+    function syncQuickTypeChips(activeVal) {
+      document.querySelectorAll(".type-chip").forEach(btn => {
+        btn.classList.toggle("active", (btn.dataset.type || "") === (activeVal || ""));
+      });
+    }
+
+    function setQuickView(view) {
+      quickView = view;
+      ["tabAll", "tabEnded", "tabEv", "tabWatch", "tabCart"].forEach(id => {
+        document.getElementById(id).classList.remove("btn-primary");
+      });
+      const map = { ALL: "tabAll", ENDED: "tabEnded", EV: "tabEv", WATCH: "tabWatch", CART: "tabCart" };
+      if (map[view]) document.getElementById(map[view]).classList.add("btn-primary");
+
+      const statusSel = document.getElementById("filterStatus");
+      if (view === "ENDED") {
+        statusSel.value = "ENDED";
+      } else if (view === "ALL" && statusSel.value === "ENDED") {
+        statusSel.value = "";
+      }
+
+      applyFiltersAndRender();
+    }
+
+    function resetFilters() {
+      document.getElementById("filterQ").value = "";
+      document.getElementById("filterAuctionType").value = "";
+      document.getElementById("filterBrand").value = "";
+      document.getElementById("filterCity").value = "";
+      document.getElementById("filterFuel").value = "";
+      document.getElementById("filterStatus").value = "";
+      archiveOutcomeFilter = "ALL";
+      syncQuickTypeChips("");
+      setQuickView("ALL");
+      loadAuctions();
+    }
+
+    function applyFiltersAndRender() { renderAuctions(); }
+
+    function getFilteredAuctions(ignoreTabStatus = false) {
+      const q = (document.getElementById("filterQ").value || "").trim().toLowerCase().replace(/^#/, "");
+      const rawTypeSelect = document.getElementById("filterAuctionType").value;
+      const typeFilter = normalizeType(rawTypeSelect);
+      const brand = (document.getElementById("filterBrand").value || "").trim().toLowerCase();
+      const city = (document.getElementById("filterCity").value || "").trim();
+      const fuel = (document.getElementById("filterFuel").value || "").trim();
+      const status = (document.getElementById("filterStatus").value || "").trim();
+
+      return allAuctions.filter(a => {
+        const car = a.car || {};
+        const aType = normalizeType(car.auction_type);
+
+        if (rawTypeSelect && aType !== typeFilter) return false;
+        if (brand && !String(car.brand || "").toLowerCase().includes(brand)) return false;
+        if (city && String(car.city || "").trim() !== city) return false;
+        if (fuel && String(car.fuel_type || "") !== fuel) return false;
+        if (status && String(a.status || "") !== status) return false;
+
+        if (!ignoreTabStatus) {
+          if (quickView === "ALL" && !status && a.status !== "LIVE") {
+            return false;
+          }
+          if (quickView === "ENDED" && a.status !== "ENDED") {
+            return false;
+          }
+        }
+
+        if (quickView === "EV") {
+          const isEv = String(car.fuel_type || "").includes("كهرباء") || String(car.model || "").toLowerCase().includes("ev");
+          if (!isEv) return false;
+        } else if (quickView === "WATCH") {
+          if (!watchlist.includes(a.id)) return false;
+        } else if (quickView === "CART") {
+          if (!cart.includes(a.id)) return false;
+        }
+
+        if (q) {
+          const hay = [
+            `lot #${a.id}`, `${a.id}`, aType, getAuctionTypeLabel(aType),
+            car.title, car.brand, car.model, car.year, car.color, car.vin, car.city, translateCity(car.city),
+            car.inspection_center,
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderRunBadge(runStatus) {
+      const val = String(runStatus || "Run and Drive");
+      const label = translateBadgeOrRun(val);
+      if (val.includes("Engine")) return `<span class="run-pill run-warn">${label}</span>`;
+      if (val.includes("Stationary")) return `<span class="run-pill run-bad">${label}</span>`;
+      return `<span class="run-pill run-ok">${label}</span>`;
+    }
+
+    function renderEndedArchiveTable(items) {
+      const tableWrap = document.getElementById("archiveTableContainer");
+      const grid = document.getElementById("auctionsGrid");
+      grid.innerHTML = "";
+
+      if (!items.length) {
+        tableWrap.style.display = "none";
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;color:var(--muted);">${t("emptyEndedArchive")}</div>`;
+        return;
+      }
+
+      tableWrap.style.display = "block";
+      const rowsHtml = items.map(a => {
+        const car = a.car || {};
+        const aType = normalizeType(car.auction_type);
+        const typeLabel = getAuctionTypeLabel(aType);
+        const sold = isAuctionSold(a);
+        const finalPrice = getAuctionFinalPrice(a);
+        const imgUrl = car.main_image_url ? resolveMediaUrl(car.main_image_url) : "./logo.jpg";
+        const displayWinner = maskBidderName(a.winner_name);
+        const displayVin = maskVin(car.vin);
+        const isWatched = watchlist.includes(a.id);
+
+        return `
+          <tr>
+            <td>
+              <div class="archive-car-cell">
+                <img class="archive-thumb" src="${imgUrl}" alt="${car.title || ""}" onerror="this.src='./logo.jpg';" />
+                <div>
+                  <div style="font-weight:800;color:var(--primary);">${car.title || `${car.brand || ""} ${car.model || ""} ${car.year || ""}`}</div>
+                  <div style="font-size:0.78rem;color:var(--muted);">Lot #${a.id} • VIN: ${displayVin}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="type-badge type-${aType}">${typeLabel}</span>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">📍 ${translateCity(car.city)}</div>
+            </td>
+            <td>
+              <div style="font-size:0.82rem;">🛣️ ${Number(car.mileage_km || 0).toLocaleString("en-US")} ${lang === "en" ? "km" : "كم"} • ⛽ ${translateFuel(car.fuel_type)}${car.color ? ` • 🎨 ${car.color}` : ""}</div>
+              <div style="font-size:0.78rem;color:#062846;font-weight:700;margin-top:2px;">🛡️ ${car.inspection_center || (lang === "en" ? "Standard Check" : "فحص عام")}</div>
+            </td>
+            <td>
+              ${sold ? `<span class="outcome-pill-sold">${t("soldBadge")}</span>` : `<span class="outcome-pill-unsold">${t("unsoldBadge")}</span>`}
+            </td>
+            <td>
+              <div style="font-size:1.02rem;font-weight:900;color:${sold ? "#065f46" : "#92400e"};">${formatEGP(finalPrice)}</div>
+              <div style="font-size:0.76rem;color:var(--muted);">${t("startPrice")}: ${formatEGP(a.starting_price)}</div>
+            </td>
+            <td>
+              <div style="font-weight:800;">${a.bids_count || 0} ${t("bidsWord")}</div>
+              <div style="font-size:0.78rem;color:var(--muted);">${a.winner_name ? displayWinner : t("noWinnerLabel")}</div>
+            </td>
+            <td>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="btn btn-info btn-sm" onclick="openDetails(${a.id})">${t("reportBtn")}</button>
+                <button class="btn btn-sm" onclick="toggleWatch(${a.id})">${isWatched ? "♥" : "♡"}</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteAuction(${a.id})">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tableWrap.innerHTML = `
+        <table class="archive-table">
+          <thead>
+            <tr>
+              <th>${t("thVehicle")}</th>
+              <th>${t("thTypeCity")}</th>
+              <th>${t("thSpecs")}</th>
+              <th>${t("thOutcome")}</th>
+              <th>${t("thFinalPrice")}</th>
+              <th>${t("thBidsWinner")}</th>
+              <th>${t("thActions")}</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function renderAuctions() {
+      updateEndedCounterBadge();
+      const archiveMode = isArchiveModeActive();
+      const allEndedMatches = getFilteredAuctions(true).filter(a => a.status === "ENDED");
+      updateArchiveSummary(allEndedMatches);
+
+      const tableWrap = document.getElementById("archiveTableContainer");
+      const grid = document.getElementById("auctionsGrid");
+
+      let items = getFilteredAuctions();
+
+      if (archiveMode) {
+        if (archiveOutcomeFilter === "SOLD") {
+          items = items.filter(isAuctionSold);
+        } else if (archiveOutcomeFilter === "UNSOLD") {
+          items = items.filter(a => !isAuctionSold(a));
+        }
+        items = sortArchiveList(items);
+
+        if (archiveLayout === "TABLE") {
+          renderEndedArchiveTable(items);
+          return;
+        }
+      }
+
+      tableWrap.style.display = "none";
+
+      if (!items.length) {
+        const msg = archiveMode ? t("emptyEndedArchive") : t("emptyAuctions");
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;color:var(--muted);">${msg}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(a => {
+        const car = a.car || {};
+        const aType = normalizeType(car.auction_type);
+        const typeLabel = getAuctionTypeLabel(aType);
+        const isWatched = watchlist.includes(a.id);
+        const inCart = cart.includes(a.id);
+        const imgUrl = car.main_image_url ? resolveMediaUrl(car.main_image_url) : "";
+
+        const mediaHtml = imgUrl
+          ? `<img class="car-photo" src="${imgUrl}" alt="${car.title || ""}" onerror="this.className='logo-placeholder';this.src='./logo.jpg';" />`
+          : `<img class="logo-placeholder" src="./logo.jpg" alt="Kopart Eg" />`;
+
+        const minNextBid = a.bids_count > 0
+          ? Number(a.current_price || 0) + Number(a.min_increment || 5000)
+          : Number(a.starting_price || 0);
+
+        const condLabel = translateBadgeOrRun(car.condition_badge || t("defaultBadge"));
+        const statusText = a.status === "LIVE" ? t("liveBadge") : t("endedBadge");
+        const rem = computeRemaining(a.ends_at, a.status);
+
+        const isEnded = a.status === "ENDED";
+        const sold = isAuctionSold(a);
+        const displayPrice = isEnded ? getAuctionFinalPrice(a) : Number(a.current_price || 0);
+        const outcomeBadge = isEnded
+          ? (sold ? `<span class="outcome-pill-sold">${t("soldBadge")}</span>` : `<span class="outcome-pill-unsold">${t("unsoldBadge")}</span>`)
+          : "";
+
+        const displayVin = isEnded ? maskVin(car.vin) : (car.vin || t("unregisteredVin"));
+        const displayWinner = isEnded ? maskBidderName(a.winner_name) : a.winner_name;
+
+        const centerText = car.inspection_center
+          ? `${t("centerPrefix")} ${car.inspection_center}`
+          : t("centerNotSpecified");
+
+        const mapUrl = sanitizeMapUrl(car.location_url);
+        const mapLinkHtml = mapUrl
+          ? `<a class="map-link-btn" href="${mapUrl}" target="_blank" rel="noopener noreferrer">${t("openMapBtn")}</a>`
+          : `<span style="color:var(--muted);font-size:0.75rem;">${t("noMapBtn")}</span>`;
+
+        const myAuto = (a.active_auto_bids || []).find(ab => Number(ab.bidder_id) === Number(currentUserId));
+        const bidsList = (a.recent_bids || []).slice(0, 3);
+
+        const historyHtml = bidsList.length
+          ? bidsList.map(b => {
+              const bidderDisplay = isEnded ? maskBidderName(b.bidder_name) : b.bidder_name;
+              return `
+                <div class="history-item">
+                  <span><strong>${bidderDisplay}</strong> ${b.is_auto ? `<span class="auto-tag">${t("autoBadge")}</span>` : `<span class="auto-tag" style="background:#e0f2fe;color:#075985;">${t("manualBadge")}</span>`}</span>
+                  <strong>${formatEGP(b.amount)}</strong>
+                </div>
+              `;
+            }).join("")
+          : `<div class="meta-small" style="margin-top:0;">${t("noBidsYet")}</div>`;
+
+        return `
+          <article class="car-card">
+            <div>
+              <div class="car-media">
+                ${mediaHtml}
+                <span class="badge-top-right">${condLabel}</span>
+                <div class="badge-top-left">
+                  <span class="type-badge type-${aType}">${typeLabel}</span>
+                  ${car.video_url ? `<span class="video-tag">${t("videoBadge")}</span>` : ""}
+                </div>
+              </div>
+
+              <div class="lot-bar">
+                <span>Lot #${a.id} • ${a.bids_count || 0} ${t("bidsWord")}</span>
+                <span>${statusText}</span>
+              </div>
+
+              ${!isEnded ? `
+                <div class="timer-bar">
+                  <span>⏱️ ${t("remainingLabel")}: <span id="countdown_${a.id}" class="timer-countdown ${rem.urgent ? "urgent" : ""}">${rem.text}</span></span>
+                  <span style="font-size:0.75rem;opacity:0.9;">${t("duration48h")}</span>
+                </div>
+              ` : ""}
+
+              <div class="car-body">
+                <div class="car-title-row">
+                  <h3 class="car-title">${car.title || `${car.brand || ""} ${car.model || ""} ${car.year || ""}`}</h3>
+                  <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                    ${outcomeBadge}
+                    ${renderRunBadge(car.run_status)}
+                  </div>
+                </div>
+
+                <div class="actions-row">
+                  <button class="btn btn-info btn-sm" onclick="openDetails(${a.id})">${isEnded ? t("reportBtn") : t("detailsBtn")}</button>
+                  <button class="btn btn-sm" onclick="toggleWatch(${a.id})">${isWatched ? t("watchOn") : t("watchOff")}</button>
+                  ${!isEnded ? `<button class="btn btn-sm" onclick="toggleCart(${a.id})">${inCart ? t("cartOn") : t("cartOff")}</button>` : ""}
+                  <button class="btn btn-sm" onclick="toggleCompare(${a.id})">${t("compareBtn")}</button>
+                </div>
+
+                <div class="specs-line">
+                  <span>📍 ${translateCity(car.city)}</span>
+                  ${car.color ? `<span>🎨 ${car.color}</span>` : ""}
+                  <span>⛽ ${translateFuel(car.fuel_type)}</span>
+                  <span>🛣️ ${Number(car.mileage_km || 0).toLocaleString("en-US")} ${lang === "en" ? "km" : "كم"}</span>
+                  <span>⚙️ ${car.transmission || "-"}</span>
+                </div>
+
+                <div class="center-location-row">
+                  <span class="center-badge">${centerText}</span>
+                  ${mapLinkHtml}
+                </div>
+
+                <div class="vin-line">
+                  <span>VIN: ${displayVin}</span>
+                  <span>${typeLabel}</span>
+                </div>
+
+                <div class="price-box">
+                  <div class="meta-small" style="margin-top:0;font-weight:700;">${isEnded ? t("finalPriceLabel") : t("highestBidLabel")}</div>
+                  <div class="current-price">${formatEGP(displayPrice)}</div>
+                  <div class="meta-small">
+                    ${t("startPrice")}: ${formatEGP(a.starting_price)} • ${t("reqDeposit")}: ${formatEGP(a.required_deposit)}
+                    ${a.reserve_price ? ` • ${t("reservePrice")}: ${formatEGP(a.reserve_price)}` : ""}
+                  </div>
+                  ${a.winner_name ? `<div class="meta-small" style="color:#065f46;font-weight:700;">${isEnded ? t("maskedWinnerLabel") : t("topBidder")}: ${displayWinner}</div>` : ""}
+
+                  ${!isEnded ? `
+                    <div class="bid-controls">
+                      <input type="number" id="bidInput_${a.id}" value="${minNextBid}" step="${Number(a.min_increment || 5000)}" />
+                      <button class="btn btn-primary btn-sm" onclick="placeBid(${a.id})">${t("bidNow")}</button>
+                      ${a.buy_now_price ? `<button class="btn btn-success btn-sm" onclick="buyNow(${a.id})">${t("buyNow")} ${formatEGP(a.buy_now_price)}</button>` : ""}
+                    </div>
+
+                    <div class="autobid-box">
+                      <div class="autobid-title">
+                        <span>${t("autoBidTitle")}</span>
+                        ${myAuto ? `<span>${t("activeAutoMax")}: ${formatEGP(myAuto.max_amount)}</span>` : ""}
+                      </div>
+                      <div class="bid-controls" style="margin-top:4px;">
+                        <input type="number" id="autoBidInput_${a.id}" placeholder="${t("autoBidPlaceholder")}" value="${myAuto ? myAuto.max_amount : minNextBid + Number(a.min_increment || 5000)}" step="${Number(a.min_increment || 5000)}" />
+                        <button class="btn btn-violet btn-sm" onclick="setAutoBid(${a.id})">${t("setAutoBidBtn")}</button>
+                        ${myAuto ? `<button class="btn btn-danger btn-sm" onclick="cancelAutoBid(${a.id})">${t("cancelAutoBidBtn")}</button>` : ""}
+                      </div>
+                    </div>
+                  ` : `
+                    <div class="meta-small" style="font-weight:700;color:${sold ? "#065f46" : "#92400e"};">
+                      ${sold ? t("soldBadge") : t("unsoldBadge")}${a.winner_name ? ` — ${t("maskedWinnerLabel")}: ${displayWinner}` : ""}
+                    </div>
+                  `}
+
+                  <div class="history-box">
+                    <div class="history-title">${t("recentBidsTitle")}</div>
+                    ${historyHtml}
+                  </div>
+                </div>
+
+                <div class="actions-row" style="margin-bottom:0;">
+                  ${!isEnded ? `<button class="btn btn-sm" onclick="endAuctionNow(${a.id})">${t("endNow")}</button>` : ""}
+                  <button class="btn btn-danger btn-sm" onclick="deleteAuction(${a.id})">${t("deleteBtn")}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openAddCarModal() {
+      const currentFilter = document.getElementById("filterAuctionType").value;
+      if (currentFilter) {
+        document.getElementById("carAuctionType").value = normalizeType(currentFilter);
+      }
+      populateBrandsAndCities();
+      openModal("addCarModal");
+    }
+
+    async function submitNewCar(e) {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      fd.set("seller_id", String(currentUserId));
+      fd.set("auction_type", normalizeType(fd.get("auction_type")));
+
+      const selectedModel = document.getElementById("selModel").value;
+      if (selectedModel === "__CUSTOM__") {
+        const customModel = (document.getElementById("inpCustomModel").value || "").trim();
+        if (!customModel) {
+          showToast(lang === "en" ? "Please enter model name" : "يرجى إدخال اسم الموديل");
+          return;
+        }
+        fd.set("model", customModel);
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/auctions/with-image`, {
+          method: "POST",
+          body: fd,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || "Error adding car");
+          return;
+        }
+        closeModal("addCarModal");
+        form.reset();
+        populateBrandsAndCities();
+        showToast(lang === "en"
+          ? `Vehicle added under (${getAuctionTypeLabel(data.car?.auction_type)})`
+          : `تمت إضافة السيارة تحت تصنيف (${getAuctionTypeLabel(data.car?.auction_type)})`);
+        await loadAuctions();
+      } catch (err) {
+        showToast(lang === "en" ? "Server connection error" : "حدث خطأ أثناء الاتصال بالسيرفر");
+      }
+    }
+
+    async function placeBid(auctionId) {
+      const input = document.getElementById(`bidInput_${auctionId}`);
+      const amount = Number(input?.value || 0);
+      try {
+        const res = await fetch(`${API_URL}/auctions/${auctionId}/bid`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ bidder_id: currentUserId, amount }),
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.detail || "Bid failed");
+        const msg = data.time_extended
+          ? (lang === "en" ? "Bid placed & +2 minutes added!" : "تم تسجيل المزايدة وتمت إضافة دقيقتين!")
+          : (lang === "en" ? "Bid placed successfully" : "تم تسجيل المزايدة بنجاح");
+        showToast(msg);
+        await Promise.all([loadAuctions(), loadUsers()]);
+      } catch (err) { showToast("Bid error"); }
+    }
+
+    async function setAutoBid(auctionId) {
+      const input = document.getElementById(`autoBidInput_${auctionId}`);
+      const maxAmount = Number(input?.value || 0);
+      try {
+        const res = await fetch(`${API_URL}/auctions/${auctionId}/auto-bid`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ bidder_id: currentUserId, max_amount: maxAmount }),
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.detail || "Auto-bid failed");
+        showToast(lang === "en" ? "Auto-bid max cap updated" : "تم تفعيل/تحديث المزايدة الأوتوماتيك");
+        await Promise.all([loadAuctions(), loadUsers()]);
+      } catch (err) { showToast("Auto-bid error"); }
+    }
+
+    async function cancelAutoBid(auctionId) {
+      try {
+        const res = await fetch(`${API_URL}/auctions/${auctionId}/auto-bid/${currentUserId}`, {
+          method: "DELETE",
+        });
+        if (!res.ok) return showToast("Failed to cancel auto-bid");
+        showToast(lang === "en" ? "Auto-bid cancelled" : "تم إلغاء المزايدة الأوتوماتيك");
+        await loadAuctions();
+      } catch (err) { showToast("Cancel auto-bid error"); }
+    }
+
+    async function buyNow(auctionId) {
+      try {
+        const res = await fetch(`${API_URL}/auctions/${auctionId}/buy-now`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ buyer_id: currentUserId }),
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.detail || "Buy now failed");
+        showToast(lang === "en" ? "Bought now and auction ended" : "تم الشراء الفوري وإنهاء المزاد");
+        await Promise.all([loadAuctions(), loadUsers()]);
+      } catch (err) { showToast("Buy now error"); }
+    }
+
+    async function endAuctionNow(auctionId) {
+      try {
+        const res = await fetch(`${API_URL}/auctions/${auctionId}/end-now`, { method: "POST" });
+        if (!res.ok) return showToast("Failed to end auction");
+        showToast(lang === "en" ? "Auction ended" : "تم إنهاء المزاد");
+        await Promise.all([loadAuctions(), loadUsers()]);
+      } catch (err) { showToast("End auction error"); }
+    }
+
+    async function deleteAuction(auctionId) {
+      try {
+        const res = await fetch(`${API_URL}/auctions/${auctionId}`, { method: "DELETE" });
+        if (!res.ok) return showToast("Failed to delete auction");
+        showToast(lang === "en" ? "Auction deleted" : "تم حذف المزاد");
+        await Promise.all([loadAuctions(), loadUsers()]);
+      } catch (err) { showToast("Delete error"); }
+    }
+
+    async function openDetails(auctionId) {
+      try {
+        const res = await fetch(`${API_URL}/auctions/${auctionId}`);
+        if (!res.ok) return;
+        const a = await res.json();
+        const car = a.car || {};
+        const aType = normalizeType(car.auction_type);
+        const imgs = Array.isArray(car.images) ? car.images : [];
+        const rem = computeRemaining(a.ends_at, a.status);
+        const isEnded = a.status === "ENDED";
+        const sold = isAuctionSold(a);
+        const finalPrice = getAuctionFinalPrice(a);
+        const mapUrl = sanitizeMapUrl(car.location_url);
+
+        const galleryHtml = imgs.length
+          ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+               ${imgs.map(u => `<img src="${resolveMediaUrl(u)}" style="width:130px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />`).join("")}
+             </div>`
+          : "";
+
+        const videoHtml = car.video_url
+          ? `<div style="margin-bottom:12px;">
+               <p style="font-weight:700;margin-bottom:6px;">${lang === "en" ? "🎥 Vehicle Video:" : "🎥 فيديو السيارة:"}</p>
+               <video controls src="${resolveMediaUrl(car.video_url)}" style="width:100%;max-height:320px;border-radius:10px;background:#000;"></video>
+             </div>`
+          : "";
+
+        const outcomeLine = isEnded
+          ? `<p><strong>${lang === "en" ? "Final Outcome:" : "النتيجة النهائية:"}</strong> ${sold ? t("soldBadge") : t("unsoldBadge")}</p>`
+          : "";
+
+        const mapLine = mapUrl
+          ? `<p><strong>📍 ${lang === "en" ? "Vehicle Location:" : "لوكيشن مكان العربية:"}</strong> <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">${lang === "en" ? "Open on Google Maps" : "فتح الموقع على خرائط جوجل"}</a></p>`
+          : `<p><strong>📍 ${lang === "en" ? "Vehicle Location:" : "لوكيشن مكان العربية:"}</strong> ${t("noMapBtn")}</p>`;
+
+        document.getElementById("detailsTitle").textContent = `${car.title || ""} — Lot #${a.id}`;
+        document.getElementById("detailsBody").innerHTML = `
+          ${galleryHtml}
+          ${videoHtml}
+          ${outcomeLine}
+          <p><strong>⏱️ ${t("remainingLabel")}:</strong> ${rem.text} (${t("duration48h")})</p>
+          <p><strong>${lang === "en" ? "Auction Type:" : "نوع المزاد:"}</strong> ${getAuctionTypeLabel(aType)} (${aType})</p>
+          <p><strong>${lang === "en" ? "Condition & City:" : "الحالة والمدينة:"}</strong> ${translateBadgeOrRun(car.condition_badge || "-")} • ${translateCity(car.city)}</p>
+          ${mapLine}
+          <p><strong>${lang === "en" ? "Fuel:" : "الوقود:"}</strong> ${translateFuel(car.fuel_type)}</p>
+          <p><strong>🎨 ${t("colorLabel")}:</strong> ${car.color || "-"}</p>
+          <p><strong>VIN:</strong> ${isEnded ? maskVin(car.vin) : (car.vin || t("unregisteredVin"))}</p>
+          <p><strong>🛡️ ${lang === "en" ? "Certified Inspection Center:" : "مركز الفحص المعتمد:"}</strong> ${car.inspection_center || (lang === "en" ? "Not specified" : "غير محدد")}</p>
+          <p><strong>${lang === "en" ? "Notes:" : "ملاحظات الفحص:"}</strong> ${car.inspection_notes || "-"}</p>
+          <p><strong>${isEnded ? t("finalPriceLabel") : t("highestBidLabel")}:</strong> ${formatEGP(isEnded ? finalPrice : a.current_price)} • <strong>${lang === "en" ? "Total Payable:" : "الإجمالي شامل العمولة:"}</strong> ${formatEGP(a.total_payable)}</p>
+          <h4>${t("recentBidsTitle")}</h4>
+          <table>
+            <thead><tr><th>${lang === "en" ? "Bidder" : "المزايد"}</th><th>${lang === "en" ? "Amount" : "المبلغ"}</th><th>${lang === "en" ? "Type" : "النوع"}</th></tr></thead>
+            <tbody>
+              ${(a.recent_bids || []).map(b => `
+                <tr>
+                  <td>${isEnded ? maskBidderName(b.bidder_name) : b.bidder_name}</td>
+                  <td>${formatEGP(b.amount)}</td>
+                  <td>${b.is_auto ? t("autoBadge") : t("manualBadge")}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="3">${t("noBidsYet")}</td></tr>`}
+            </tbody>
+          </table>
+        `;
+        openModal("detailsModal");
+      } catch (err) { showToast("Error loading details"); }
+    }
+
+    async function openSellerDashboard() {
+      try {
+        const res = await fetch(`${API_URL}/users/${currentUserId}/seller-dashboard`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const st = data.stats || {};
+        const rows = (data.auctions || []).map(a => {
+          const c = a.car || {};
+          return `
+            <tr>
+              <td>#${a.id}</td>
+              <td>${c.title || ""}</td>
+              <td>${getAuctionTypeLabel(c.auction_type)}</td>
+              <td>${a.status}</td>
+              <td>${formatEGP(getAuctionFinalPrice(a))}</td>
+            </tr>
+          `;
+        }).join("");
+
+        document.getElementById("sellerBody").innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <span class="pill">${lang === "en" ? "Total Cars" : "إجمالي السيارات"}: ${st.total_cars || 0}</span>
+            <span class="pill">${lang === "en" ? "Live" : "جاري الآن"}: ${st.live_auctions || 0}</span>
+            <span class="pill">${lang === "en" ? "Sold" : "تم البيع"}: ${st.sold_cars || 0}</span>
+            <span class="pill pill-gold">${lang === "en" ? "Gross Sales" : "إجمالي المبيعات"}: ${formatEGP(st.gross_sales || 0)}</span>
+          </div>
+          <table>
+            <thead><tr><th>Lot</th><th>${lang === "en" ? "Vehicle" : "السيارة"}</th><th>${lang === "en" ? "Type" : "نوع المزاد"}</th><th>${lang === "en" ? "Status" : "الحالة"}</th><th>${lang === "en" ? "Price" : "السعر"}</th></tr></thead>
+            <tbody>${rows || `<tr><td colspan="5">${lang === "en" ? "No vehicles found" : "لا توجد سيارات مسجلة لهذا البائع"}</td></tr>`}</tbody>
+          </table>
+        `;
+        openModal("sellerModal");
+      } catch (err) { showToast("Error loading seller dashboard"); }
+    }
+
+    function openDepositModal() { openModal("depositModal"); }
+
+    async function submitDeposit() {
+      const amount = Number(document.getElementById("depositAmountInput").value || 0);
+      if (amount <= 0) return showToast(lang === "en" ? "Enter a valid amount" : "أدخل مبلغاً صحيحاً");
+      try {
+        const res = await fetch(`${API_URL}/users/${currentUserId}/deposit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount }),
+        });
+        if (!res.ok) return showToast("Top-up failed");
+        closeModal("depositModal");
+        showToast(lang === "en" ? "Deposit topped up" : "تم شحن رصيد التأمين");
+        await loadUsers();
+      } catch (err) { showToast("Top-up error"); }
+    }
+
+    async function openTransactionsModal() {
+      try {
+        const res = await fetch(`${API_URL}/users/${currentUserId}/transactions`);
+        if (!res.ok) return;
+        const txs = await res.json();
+        document.getElementById("transactionsBody").innerHTML = `
+          <table>
+            <thead><tr><th>${lang === "en" ? "Type" : "النوع"}</th><th>${lang === "en" ? "Amount" : "المبلغ"}</th><th>${lang === "en" ? "Balance After" : "الرصيد بعد العملية"}</th><th>${lang === "en" ? "Description" : "الوصف"}</th></tr></thead>
+            <tbody>
+              ${txs.map(t => `
+                <tr>
+                  <td>${t.tx_type}</td>
+                  <td>${formatEGP(t.amount)}</td>
+                  <td>${formatEGP(t.balance_after)}</td>
+                  <td>${t.description}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="4">${lang === "en" ? "No transactions" : "لا توجد معاملات"}</td></tr>`}
+            </tbody>
+          </table>
+        `;
+        openModal("transactionsModal");
+      } catch (err) { showToast("Error loading transactions"); }
+    }
+
+    function openNewUserModal() { openModal("newUserModal"); }
+
+    async function submitNewUser(e) {
+      e.preventDefault();
+      const payload = {
+        full_name: document.getElementById("newUserName").value.trim(),
+        phone: document.getElementById("newUserPhone").value.trim(),
+        role: document.getElementById("newUserRole").value,
+        deposit_balance: Number(document.getElementById("newUserDeposit").value || 0),
+      };
+      try {
+        const res = await fetch(`${API_URL}/users/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.detail || "Failed to create account");
+        currentUserId = data.id;
+        localStorage.setItem("kopart_user_id", currentUserId);
+        closeModal("newUserModal");
+        showToast(lang === "en" ? "Account created" : "تم إنشاء الحساب وتفعيله");
+        await loadUsers();
+      } catch (err) { showToast("Create account error"); }
+    }
+
+    function toggleWatch(id) {
+      watchlist = watchlist.includes(id) ? watchlist.filter(x => x !== id) : [...watchlist, id];
+      updateBadges();
+      renderAuctions();
+    }
+
+    function toggleCart(id) {
+      cart = cart.includes(id) ? cart.filter(x => x !== id) : [...cart, id];
+      updateBadges();
+      renderAuctions();
+    }
+
+    function toggleCompare(id) {
+      if (compareList.includes(id)) {
+        compareList = compareList.filter(x => x !== id);
+        showToast(lang === "en" ? "Removed from comparison" : "تمت الإزالة من المقارنة");
+      } else {
+        if (compareList.length >= 2) compareList.shift();
+        compareList.push(id);
+        showToast(lang === "en" ? `Added to comparison (${compareList.length}/2)` : `تمت الإضافة للمقارنة (${compareList.length}/2)`);
+      }
+    }
+
+    function openCompareModal() {
+      const items = allAuctions.filter(a => compareList.includes(a.id));
+      if (items.length < 2) return showToast(lang === "en" ? "Select 2 cars first using Compare" : "اختر سيارتين أولاً عبر زر (⚖️ قارن)");
+      const [a1, a2] = items;
+      const c1 = a1.car || {};
+      const c2 = a2.car || {};
+
+      document.getElementById("compareBody").innerHTML = `
+        <table>
+          <thead>
+            <tr><th>${lang === "en" ? "Spec" : "البند"}</th><th>${c1.title || `#${a1.id}`}</th><th>${c2.title || `#${a2.id}`}</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>${lang === "en" ? "Auction Type" : "نوع المزاد"}</td><td>${getAuctionTypeLabel(c1.auction_type)}</td><td>${getAuctionTypeLabel(c2.auction_type)}</td></tr>
+            <tr><td>${lang === "en" ? "Current Price" : "السعر الحالي"}</td><td>${formatEGP(a1.current_price)}</td><td>${formatEGP(a2.current_price)}</td></tr>
+            <tr><td>${lang === "en" ? "City" : "المحافظة"}</td><td>${translateCity(c1.city)}</td><td>${translateCity(c2.city)}</td></tr>
+            <tr><td>${t("colorLabel")}</td><td>${c1.color || "-"}</td><td>${c2.color || "-"}</td></tr>
+            <tr><td>${lang === "en" ? "Inspection Center" : "مركز الفحص"}</td><td>${c1.inspection_center || "-"}</td><td>${c2.inspection_center || "-"}</td></tr>
+            <tr><td>${lang === "en" ? "Fuel" : "الوقود"}</td><td>${translateFuel(c1.fuel_type)}</td><td>${translateFuel(c2.fuel_type)}</td></tr>
+            <tr><td>${lang === "en" ? "Mileage" : "الكيلومترات"}</td><td>${Number(c1.mileage_km || 0).toLocaleString("en-US")}</td><td>${Number(c2.mileage_km || 0).toLocaleString("en-US")}</td></tr>
+            <tr><td>${lang === "en" ? "Run Status" : "حالة التشغيل"}</td><td>${translateBadgeOrRun(c1.run_status || "-")}</td><td>${translateBadgeOrRun(c2.run_status || "-")}</td></tr>
+          </tbody>
+        </table>
+      `;
+      openModal("compareModal");
+    }
+
+    function exportAuctionsCSV() {
+      const scope = document.getElementById("exportScopeSelect").value;
+      const baseList = isArchiveModeActive() ? getFilteredAuctions(true) : getFilteredAuctions();
+      const list = baseList.filter(a => scope === "ALL" || a.status === "ENDED");
+      if (!list.length) return showToast(lang === "en" ? "No data to export" : "لا توجد بيانات للتصدير");
+
+      const headers = ["lot_id", "title", "color", "auction_type", "auction_type_label", "status", "outcome", "final_price", "city", "inspection_center", "fuel_type", "vin"];
+      const rows = list.map(a => {
+        const c = a.car || {};
+        const t = normalizeType(c.auction_type);
+        const outcome = a.status === "ENDED" ? (isAuctionSold(a) ? "SOLD" : "RESERVE_NOT_MET") : "LIVE";
+        return [
+          a.id,
+          `"${String(c.title || "").replace(/"/g, '""')}"`,
+          `"${String(c.color || "").replace(/"/g, '""')}"`,
+          t,
+          `"${getAuctionTypeLabel(t)}"`,
+          a.status,
+          outcome,
+          getAuctionFinalPrice(a),
+          `"${String(c.city || "")}"`,
+          `"${String(c.inspection_center || "")}"`,
+          `"${String(c.fuel_type || "")}"`,
+          `"${String(c.vin || "")}"`,
+        ].join(",");
+      });
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `kopart_eg_auctions_${scope.toLowerCase()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function connectWebSocket() {
+      const badge = document.getElementById("wsBadge");
+      const text = document.getElementById("wsText");
+      try {
+        ws = new WebSocket(WS_URL);
+        ws.onopen = () => {
+          wsConnected = true;
+          badge.classList.remove("offline");
+          text.textContent = t("wsConnected");
+        };
+        ws.onmessage = async (event) => {
+          try {
+            const msg = JSON.parse(event.data);
+            if (["auction_created", "auction_updated", "bid_placed", "auction_ended", "auction_deleted"].includes(msg.event)) {
+              await Promise.all([loadAuctions(), loadUsers()]);
+            }
+          } catch (_) {}
+        };
+        ws.onclose = () => {
+          wsConnected = false;
+          badge.classList.add("offline");
+          text.textContent = t("wsDisconnected");
+          setTimeout(connectWebSocket, 3000);
+        };
+        ws.onerror = () => {
+          wsConnected = false;
+          badge.classList.add("offline");
+          text.textContent = t("wsError");
+        };
+      } catch (_) {}
+    }
+
+    function setupPwaSupport() {
+      const installBtn = document.getElementById("btnInstallPwa");
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredPwaPrompt = event;
+        installBtn.style.display = "inline-flex";
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPwaPrompt = null;
+        installBtn.style.display = "none";
+        showToast(t("pwaInstalled"));
+      });
+
+      if (!IS_LOCAL_FILE && "serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    }
+
+    async function installPwaApp() {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      try {
+        await deferredPwaPrompt.userChoice;
+      } finally {
+        deferredPwaPrompt = null;
+        document.getElementById("btnInstallPwa").style.display = "none";
+      }
+    }
+
+    (async function init() {
+      setupPwaSupport();
+      updateBadges();
+      applyLanguageUI();
+      await Promise.all([loadUsers(), loadAuctions()]);
+      connectWebSocket();
+      setInterval(refreshCountdownsOnly, 1000);
+    })();
+  </script>
+</body>
+</html>

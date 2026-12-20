@@ -1,0 +1,27 @@
+{
+  "name": "Kopart Eg — مزاد سيارات آمن",
+  "short_name": "Kopart Eg",
+  "description": "منصة مزادات السيارات في مصر مع مزايدة فورية ومزايدة تلقائية ولوحة تحكم للبائع",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#062846",
+  "theme_color": "#062846",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
